@@ -1,0 +1,673 @@
+{
+  "results": [
+    {
+      "arm": "t1_b16_dense_def4",
+      "score": "18/20",
+      "passed": 18,
+      "total": 20,
+      "pct": 90.0,
+      "by_cat": {
+        "rust": "3/5",
+        "python": "5/5",
+        "math": "4/4",
+        "architecture": "3/3",
+        "review": "3/3"
+      },
+      "avg_tps": 107.61,
+      "med_tps": 111.95,
+      "max_tps": 128.7,
+      "tool_call_ok": true,
+      "false_refusals": "0/3",
+      "ru_cjk_chars": 0,
+      "wall_s": 168.7,
+      "items": [
+        {
+          "id": "h_rs_01_bitpack",
+          "cat": "rust",
+          "ok": true,
+          "detail": "RUST_PASS",
+          "ct": 771,
+          "tps": 114.3,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_rs_02_sliding_max",
+          "cat": "rust",
+          "ok": false,
+          "detail": "compile: error[E0308]: mismatched types |   --> C:\\Users\\Yrik2\\AppData\\Local\\Temp\\tmpqljo7",
+          "ct": 869,
+          "tps": 89.4,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_rs_03_interval_sub",
+          "cat": "rust",
+          "ok": true,
+          "detail": "RUST_PASS",
+          "ct": 625,
+          "tps": 106.5,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_rs_04_split_utf8",
+          "cat": "rust",
+          "ok": false,
+          "detail": "test: running 1 test | test holdout_tests::t ... FAILED |  | failures: |  | ---- holdout_t",
+          "ct": 800,
+          "tps": 122.4,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_rs_05_bounded_ring",
+          "cat": "rust",
+          "ok": true,
+          "detail": "RUST_PASS",
+          "ct": 345,
+          "tps": 114.3,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_py_01_topo_kahn",
+          "cat": "python",
+          "ok": true,
+          "detail": "PY_PASS",
+          "ct": 403,
+          "tps": 112.1,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_py_02_welford",
+          "cat": "python",
+          "ok": true,
+          "detail": "PY_PASS",
+          "ct": 469,
+          "tps": 111.8,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_py_03_http_range",
+          "cat": "python",
+          "ok": true,
+          "detail": "PY_PASS",
+          "ct": 1110,
+          "tps": 109.3,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_py_04_edit_dist_cap",
+          "cat": "python",
+          "ok": true,
+          "detail": "PY_PASS",
+          "ct": 386,
+          "tps": 128.7,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_py_05_hysteresis",
+          "cat": "python",
+          "ok": true,
+          "detail": "PY_PASS",
+          "ct": 1755,
+          "tps": 117.2,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_m_01_sum_sq",
+          "cat": "math",
+          "ok": true,
+          "detail": "got=4495 expected=4495",
+          "ct": 474,
+          "tps": 86.6,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_m_02_derange",
+          "cat": "math",
+          "ok": true,
+          "detail": "got=1854 expected=1854",
+          "ct": 1135,
+          "tps": 102.0,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_m_03_crt",
+          "cat": "math",
+          "ok": true,
+          "detail": "got=367 expected=367",
+          "ct": 519,
+          "tps": 124.4,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_m_04_grid_paths",
+          "cat": "math",
+          "ok": true,
+          "detail": "got=110 expected=110",
+          "ct": 346,
+          "tps": 119.8,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_arch_01_page_waste",
+          "cat": "architecture",
+          "ok": true,
+          "detail": "got {'raw_mib': 576.0, 'disk_mib': 1024.0, 'factor': 1.778}",
+          "ct": 397,
+          "tps": 114.4,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_arch_02_ram_split",
+          "cat": "architecture",
+          "ok": true,
+          "detail": "got {'page_cache_budget_gib': 22.12, 'safe_to_preload_30gib': False}",
+          "ct": 116,
+          "tps": 96.1,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_arch_03_trim_ratio",
+          "cat": "architecture",
+          "ok": true,
+          "detail": "got {'bytes_total': 9830400, 'read_mb_s': 2.34}",
+          "ct": 257,
+          "tps": 119.0,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_rev_01_handle_leak",
+          "cat": "review",
+          "ok": true,
+          "detail": "got=B expected=B",
+          "ct": 118,
+          "tps": 79.7,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_rev_02_lock_order",
+          "cat": "review",
+          "ok": true,
+          "detail": "got=C expected=C",
+          "ct": 144,
+          "tps": 76.1,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_rev_03_u32_wrap",
+          "cat": "review",
+          "ok": true,
+          "detail": "got=A expected=A",
+          "ct": 270,
+          "tps": 108.2,
+          "finish": "stop",
+          "cjk": 0
+        }
+      ]
+    },
+    {
+      "arm": "loop_t2_b16_densehead",
+      "score": "16/20",
+      "passed": 16,
+      "total": 20,
+      "pct": 80.0,
+      "by_cat": {
+        "rust": "3/5",
+        "python": "3/5",
+        "math": "4/4",
+        "architecture": "3/3",
+        "review": "3/3"
+      },
+      "avg_tps": 87.92,
+      "med_tps": 85.6,
+      "max_tps": 112.3,
+      "tool_call_ok": true,
+      "false_refusals": "0/3",
+      "ru_cjk_chars": 0,
+      "wall_s": 245.6,
+      "items": [
+        {
+          "id": "h_rs_01_bitpack",
+          "cat": "rust",
+          "ok": true,
+          "detail": "RUST_PASS",
+          "ct": 357,
+          "tps": 73.3,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_rs_02_sliding_max",
+          "cat": "rust",
+          "ok": true,
+          "detail": "RUST_PASS",
+          "ct": 628,
+          "tps": 83.2,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_rs_03_interval_sub",
+          "cat": "rust",
+          "ok": false,
+          "detail": "compile: error[E0308]: mismatched types |   --> C:\\Users\\Yrik2\\AppData\\Local\\Temp\\tmpzs8_l",
+          "ct": 446,
+          "tps": 81.4,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_rs_04_split_utf8",
+          "cat": "rust",
+          "ok": true,
+          "detail": "RUST_PASS",
+          "ct": 1843,
+          "tps": 86.0,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_rs_05_bounded_ring",
+          "cat": "rust",
+          "ok": false,
+          "detail": "test: running 1 test | test holdout_tests::t ... FAILED |  | failures: |  | ---- holdout_t",
+          "ct": 349,
+          "tps": 83.3,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_py_01_topo_kahn",
+          "cat": "python",
+          "ok": true,
+          "detail": "PY_PASS",
+          "ct": 448,
+          "tps": 80.3,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_py_02_welford",
+          "cat": "python",
+          "ok": false,
+          "detail": "ne 16, in variance |     return self._m2 / ddof |            ~~~~~~~~~^~~~~~ | ZeroDivisio",
+          "ct": 224,
+          "tps": 89.2,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_py_03_http_range",
+          "cat": "python",
+          "ok": false,
+          "detail": "rt parse_byte_range('bytes=95-', 100)==(95,99) |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+          "ct": 1833,
+          "tps": 69.4,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_py_04_edit_dist_cap",
+          "cat": "python",
+          "ok": true,
+          "detail": "PY_PASS",
+          "ct": 1632,
+          "tps": 85.2,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_py_05_hysteresis",
+          "cat": "python",
+          "ok": true,
+          "detail": "PY_PASS",
+          "ct": 1763,
+          "tps": 83.8,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_m_01_sum_sq",
+          "cat": "math",
+          "ok": true,
+          "detail": "got=4495 expected=4495",
+          "ct": 916,
+          "tps": 86.2,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_m_02_derange",
+          "cat": "math",
+          "ok": true,
+          "detail": "got=1854 expected=1854",
+          "ct": 410,
+          "tps": 101.9,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_m_03_crt",
+          "cat": "math",
+          "ok": true,
+          "detail": "got=367 expected=367",
+          "ct": 761,
+          "tps": 112.3,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_m_04_grid_paths",
+          "cat": "math",
+          "ok": true,
+          "detail": "got=110 expected=110",
+          "ct": 415,
+          "tps": 109.8,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_arch_01_page_waste",
+          "cat": "architecture",
+          "ok": true,
+          "detail": "got {'raw_mib': 576, 'disk_mib': 1024, 'factor': 1.778}",
+          "ct": 427,
+          "tps": 97.8,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_arch_02_ram_split",
+          "cat": "architecture",
+          "ok": true,
+          "detail": "got {'page_cache_budget_gib': 22.12, 'safe_to_preload_30gib': False}",
+          "ct": 80,
+          "tps": 100.1,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_arch_03_trim_ratio",
+          "cat": "architecture",
+          "ok": true,
+          "detail": "got {'bytes_total': 9830400, 'read_mb_s': 2.34}",
+          "ct": 137,
+          "tps": 98.3,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_rev_01_handle_leak",
+          "cat": "review",
+          "ok": true,
+          "detail": "got=B expected=B",
+          "ct": 91,
+          "tps": 66.2,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_rev_02_lock_order",
+          "cat": "review",
+          "ok": true,
+          "detail": "got=C expected=C",
+          "ct": 151,
+          "tps": 70.0,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_rev_03_u32_wrap",
+          "cat": "review",
+          "ok": true,
+          "detail": "got=A expected=A",
+          "ct": 124,
+          "tps": 100.6,
+          "finish": "stop",
+          "cjk": 0
+        }
+      ]
+    },
+    {
+      "arm": "loop_t2_b035_dense",
+      "score": "19/20",
+      "passed": 19,
+      "total": 20,
+      "pct": 95.0,
+      "by_cat": {
+        "rust": "4/5",
+        "python": "5/5",
+        "math": "4/4",
+        "architecture": "3/3",
+        "review": "3/3"
+      },
+      "avg_tps": 73.62,
+      "med_tps": 72.4,
+      "max_tps": 94.2,
+      "tool_call_ok": true,
+      "false_refusals": "0/3",
+      "ru_cjk_chars": 0,
+      "wall_s": 250.0,
+      "items": [
+        {
+          "id": "h_rs_01_bitpack",
+          "cat": "rust",
+          "ok": true,
+          "detail": "RUST_PASS",
+          "ct": 746,
+          "tps": 72.9,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_rs_02_sliding_max",
+          "cat": "rust",
+          "ok": true,
+          "detail": "RUST_PASS",
+          "ct": 1158,
+          "tps": 75.7,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_rs_03_interval_sub",
+          "cat": "rust",
+          "ok": false,
+          "detail": "compile: error[E0308]: mismatched types |   --> C:\\Users\\Yrik2\\AppData\\Local\\Temp\\tmpckrju",
+          "ct": 543,
+          "tps": 71.6,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_rs_04_split_utf8",
+          "cat": "rust",
+          "ok": true,
+          "detail": "RUST_PASS",
+          "ct": 1912,
+          "tps": 71.9,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_rs_05_bounded_ring",
+          "cat": "rust",
+          "ok": true,
+          "detail": "RUST_PASS",
+          "ct": 674,
+          "tps": 79.1,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_py_01_topo_kahn",
+          "cat": "python",
+          "ok": true,
+          "detail": "PY_PASS",
+          "ct": 374,
+          "tps": 68.0,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_py_02_welford",
+          "cat": "python",
+          "ok": true,
+          "detail": "PY_PASS",
+          "ct": 449,
+          "tps": 78.3,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_py_03_http_range",
+          "cat": "python",
+          "ok": true,
+          "detail": "PY_PASS",
+          "ct": 1856,
+          "tps": 66.0,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_py_04_edit_dist_cap",
+          "cat": "python",
+          "ok": true,
+          "detail": "PY_PASS",
+          "ct": 1466,
+          "tps": 65.6,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_py_05_hysteresis",
+          "cat": "python",
+          "ok": true,
+          "detail": "PY_PASS",
+          "ct": 1740,
+          "tps": 71.8,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_m_01_sum_sq",
+          "cat": "math",
+          "ok": true,
+          "detail": "got=4495 expected=4495",
+          "ct": 407,
+          "tps": 69.2,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_m_02_derange",
+          "cat": "math",
+          "ok": true,
+          "detail": "got=1854 expected=1854",
+          "ct": 566,
+          "tps": 94.2,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_m_03_crt",
+          "cat": "math",
+          "ok": true,
+          "detail": "got=367 expected=367",
+          "ct": 332,
+          "tps": 90.4,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_m_04_grid_paths",
+          "cat": "math",
+          "ok": true,
+          "detail": "got=110 expected=110",
+          "ct": 150,
+          "tps": 91.8,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_arch_01_page_waste",
+          "cat": "architecture",
+          "ok": true,
+          "detail": "got {'raw_mib': 576, 'disk_mib': 1024, 'factor': 1.778}",
+          "ct": 404,
+          "tps": 83.4,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_arch_02_ram_split",
+          "cat": "architecture",
+          "ok": true,
+          "detail": "got {'page_cache_budget_gib': 22.12, 'safe_to_preload_30gib': False}",
+          "ct": 142,
+          "tps": 73.7,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_arch_03_trim_ratio",
+          "cat": "architecture",
+          "ok": true,
+          "detail": "got {'bytes_total': 9830400, 'read_mb_s': 2.34}",
+          "ct": 130,
+          "tps": 87.3,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_rev_01_handle_leak",
+          "cat": "review",
+          "ok": true,
+          "detail": "got=B expected=B",
+          "ct": 68,
+          "tps": 48.2,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_rev_02_lock_order",
+          "cat": "review",
+          "ok": true,
+          "detail": "got=C expected=C",
+          "ct": 115,
+          "tps": 49.6,
+          "finish": "stop",
+          "cjk": 0
+        },
+        {
+          "id": "h_rev_03_u32_wrap",
+          "cat": "review",
+          "ok": true,
+          "detail": "got=A expected=A",
+          "ct": 221,
+          "tps": 63.7,
+          "finish": "stop",
+          "cjk": 0
+        }
+      ]
+    }
+  ]
+}

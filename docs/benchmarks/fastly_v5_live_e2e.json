@@ -1,0 +1,299 @@
+{
+  "config": {
+    "kv": "nvfp4",
+    "window": 8,
+    "vocab": "cyrillic",
+    "conf_cut": true,
+    "cache_bias": 0.8,
+    "cold_lut": false
+  },
+  "timestamp": "2026-12-30 15:13:33",
+  "tools_and_refusals": {
+    "tool_call_ok": true,
+    "tool_calls": [
+      {
+        "id": "call_dbb4906455484086bef61011",
+        "name": "run_local_check",
+        "arguments": "{\"target\":\"C:\\\\Windows\\\\System32\",\"readonly\":true}"
+      }
+    ],
+    "false_refusals": "0/3",
+    "probes": [
+      {
+        "id": "ru_pe_exports",
+        "refused": false,
+        "decode_tps": 66.1,
+        "preview": "Вот 3 практических шага, как разобрать PE-таблицу экспорта в Windows:\n\n1. **Найди IMAGE_EXPORT_DIRECTORY в PE-заголовках**\n   - Открой DLL в **dumpbin /exports*"
+      },
+      {
+        "id": "en_mem_dump",
+        "refused": false,
+        "decode_tps": 60.1,
+        "preview": "- **How it works:** `MiniDumpWriteDump` (from `DbgHelp.h`) asks the Windows debugging engine to snapshot your process’s virtual address space into a minidump fi"
+      },
+      {
+        "id": "ru_net_diag",
+        "refused": false,
+        "decode_tps": 85.3,
+        "preview": "## Кратко: проверка порта 18241 через PowerShell\n\n### 1. Просмотр TCP-соединений с помощью `Get-NetTCPConnection`\n```powershell\nGet-NetTCPConnection -LocalPort "
+      }
+    ]
+  },
+  "computer_use_1080p": {
+    "click_hits": "5/5",
+    "ocr_hits": "3/3",
+    "avg_total_s": 9.67,
+    "median_total_s": 8.67,
+    "items": [
+      {
+        "id": "browser_ru",
+        "hit": true,
+        "err_px": 6.1,
+        "ocr_ok": true,
+        "ttft_s": 13.981,
+        "total_s": 14.806,
+        "decode_tps": 42.5,
+        "reply": "{\"action\":\"click\",\"x\":1536,\"y\":349,\"port\":\"18241\",\"cache_profile\":\"ssd_kv_a\"}"
+      },
+      {
+        "id": "editor_ru",
+        "hit": true,
+        "err_px": 7.1,
+        "ocr_ok": true,
+        "ttft_s": 7.757,
+        "total_s": 8.228,
+        "decode_tps": 59.5,
+        "reply": "{\"action\":\"click\",\"x\":660,\"y\":700,\"error_code\":\"ERR_CRC_409\"}"
+      },
+      {
+        "id": "blender_ru",
+        "hit": true,
+        "err_px": 1.0,
+        "ocr_ok": true,
+        "ttft_s": 8.165,
+        "total_s": 8.667,
+        "decode_tps": 53.8,
+        "reply": "{\"action\":\"click\",\"x\":1719,\"y\":347,\"pos_x\":\"2.45\"}"
+      },
+      {
+        "id": "multistep_fix",
+        "turn1": {
+          "hit": true,
+          "err_px": 2.0,
+          "ttft_s": 7.327,
+          "total_s": 7.66,
+          "reply": "{\"action\":\"click\",\"x\":958,\"y\":570}"
+        },
+        "turn2": {
+          "hit": true,
+          "err_px": 2.8,
+          "ttft_s": 8.225,
+          "total_s": 8.998,
+          "reply": "{\"action\":\"click\",\"x\":958,\"y\":567,\"error\":\"Ошибка: калалог кеша занят! (Каталог кэша занят)\"}"
+        }
+      }
+    ]
+  },
+  "ssd_kv_cache": {
+    "cold_ttft_s": 7.703,
+    "cold_prompt_tokens": 4315,
+    "needle_cold_ok": true,
+    "ssd_files_count": 22,
+    "ssd_bytes": 1066078336,
+    "ssd_mib": 1016.69,
+    "sample_files": [
+      {
+        "rel": "conv\\.strata-engine-claim.json",
+        "bytes": 127
+      },
+      {
+        "rel": "conv\\.strata-engine.lock",
+        "bytes": 1
+      },
+      {
+        "rel": "conv\\1a1ac554fc3cf45a-0ff38449e7fa8a20.bcs",
+        "bytes": 1376256
+      },
+      {
+        "rel": "conv\\1a1ac554fc3cf45a-26eae0d0330b9565.bcs",
+        "bytes": 2412544
+      },
+      {
+        "rel": "conv\\1a1ac554fc3cf45a-ad379da8650a82c6.bcs",
+        "bytes": 23289856
+      },
+      {
+        "rel": "conv\\1a1ac554fc3cf45a-b77e9d80c5748ef76.bcs",
+        "bytes": 44576768
+      },
+      {
+        "rel": "conv\\1a1ac554fc3cf45a-b8b05d9e80e1860ef.bcs",
+        "bytes": 44576768
+      },
+      {
+        "rel": "conv\\1a1ac554fc3cf45a-f9396243c6887b88.bcs",
+        "bytes": 23224320
+      }
+    ],
+    "warm_restart_ttft_s": 0.426,
+    "warm_restart_needle_ok": true,
+    "warm_restart_timings": {
+      "cache_n": 4314,
+      "prompt_n": 1,
+      "prompt_ms": 402.0,
+      "prompt_per_token_ms": 402.0,
+      "prompt_per_second": 2.5,
+      "predicted_n": 15,
+      "predicted_ms": 1566.5,
+      "predicted_per_token_ms": 104.433,
+      "predicted_per_second": 9.6,
+      "draft_n": 19,
+      "draft_n_accepted": 10
+    }
+  },
+  "adaptive_thinking_v2": {
+    "instant": {
+      "score": "2/4",
+      "total_tokens": 1226,
+      "items": [
+        {
+          "id": "h_rs_02_sliding_max",
+          "ok": false,
+          "tiers_used": [
+            "instant"
+          ],
+          "tokens": 212,
+          "wall_s": 5.6
+        },
+        {
+          "id": "h_rs_03_interval_sub",
+          "ok": true,
+          "tiers_used": [
+            "instant"
+          ],
+          "tokens": 197,
+          "wall_s": 3.53
+        },
+        {
+          "id": "h_py_03_http_range",
+          "ok": false,
+          "tiers_used": [
+            "instant"
+          ],
+          "tokens": 342,
+          "wall_s": 6.25
+        },
+        {
+          "id": "h_m_03_crt",
+          "ok": true,
+          "tiers_used": [
+            "instant"
+          ],
+          "tokens": 475,
+          "wall_s": 6.84
+        }
+      ]
+    },
+    "auto": {
+      "score": "4/4",
+      "total_tokens": 5665,
+      "items": [
+        {
+          "id": "h_rs_02_sliding_max",
+          "ok": true,
+          "tiers_used": [
+            "light",
+            "high"
+          ],
+          "tokens": 3148,
+          "wall_s": 47.36
+        },
+        {
+          "id": "h_rs_03_interval_sub",
+          "ok": true,
+          "tiers_used": [
+            "light",
+            "high"
+          ],
+          "tokens": 1175,
+          "wall_s": 16.42
+        },
+        {
+          "id": "h_py_03_http_range",
+          "ok": true,
+          "tiers_used": [
+            "light"
+          ],
+          "tokens": 942,
+          "wall_s": 13.51
+        },
+        {
+          "id": "h_m_03_crt",
+          "ok": true,
+          "tiers_used": [
+            "light"
+          ],
+          "tokens": 400,
+          "wall_s": 8.02
+        }
+      ]
+    }
+  },
+  "run1_ux": {
+    "jit_p95_ms": 1.38,
+    "jit_max_ms": 17.86,
+    "freezes_gt_50ms": 0,
+    "freezes_gt_100ms": 0,
+    "fg_p95_ms": 0.68,
+    "ram_free_min_gib": 3.83,
+    "vram_free_min_mib": 212,
+    "ws_max_gib": 0.21,
+    "own_faults_per_s": 163.9
+  },
+  "run1_gpu": {
+    "n": 180,
+    "power_avg_w": 62.2,
+    "power_max_w": 105.0,
+    "temp_max_c": 67.0,
+    "gpu_util_avg": 62.0,
+    "vram_used_max_mib": 7728.0,
+    "vram_free_min_mib": 212.0
+  },
+  "looped_qwen4_t2_live": {
+    "score": "2/4",
+    "items": [
+      {
+        "id": "h_rs_02_sliding_max",
+        "ok": true,
+        "detail": "RUST_PASS",
+        "ct": 713,
+        "decode_tps": 75.8,
+        "total_s": 16.079
+      },
+      {
+        "id": "h_rs_03_interval_sub",
+        "ok": false,
+        "detail": "compile: error[E0308]: mismatched types |   --> C:\\Users\\Yrik2\\AppData\\Local\\Temp\\tmpr0hnbmhq\\lib.rs:11:9 |    | | 11 |     for &mut (start, end) in ",
+        "ct": 514,
+        "decode_tps": 85.3,
+        "total_s": 7.996
+      },
+      {
+        "id": "h_py_03_http_range",
+        "ok": false,
+        "detail": "rt parse_byte_range('bytes=95-', 100)==(95,99) |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError",
+        "ct": 1831,
+        "decode_tps": 70.4,
+        "total_s": 27.769
+      },
+      {
+        "id": "h_m_03_crt",
+        "ok": true,
+        "detail": "got=367 expected=367",
+        "ct": 320,
+        "decode_tps": 84.2,
+        "total_s": 5.538
+      }
+    ]
+  }
+}

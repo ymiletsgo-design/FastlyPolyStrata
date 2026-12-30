@@ -1,0 +1,239 @@
+// src/poly/wide_mmvq.hpp - Zero-spill 8-block cp.async.ca Q8_0 MMA (4a0b1317), fast unmasked K-quant MMA
+// (ncols=3..8, opt-in NTILES=2/4 via STRATA_POLY_WIDE_FAST_N32=1, opt-in 1-pass NTILES=8 64-col via
+// STRATA_POLY_WIDE_FAST_N64=1, opt-in 3-stage cp.async.ca Q6_K via STRATA_POLY_WIDE_MMA_FAST=ca|2), and wide
+// (ncols > 8) exact masked-MMA MMVQ kernels for Q8_0, Q6_K, Q5_K, and Q4_K (48ccd3a5).
+// Default ON on CUDA SM80+ (set STRATA_POLY_WIDE_MMA=0 to roll back to stock native_mmvq).
+//
+// Works on CUDA SM80+ (Ada sm_89 and Blackwell sm_120+); cleanly no-ops on < sm_80, HIP, Metal, and SYCL.
+// Calls cudaFuncSetAttribute(..., cudaFuncAttributeMaxDynamicSharedMemorySize, ...) during warm() BEFORE
+// CUDA Graph capture (satisfies Blackwell sm_120 1 KiB reserved SMEM rule).
+#pragma once
+
+#include "cuda_hw_topo.hpp"
+#include "poly_env.hpp"
+
+#include <atomic>
+#include <cstddef>
+#include <cstdint>
+#include <cstdlib>
+
+namespace strata::poly::wide_mmvq {
+
+/// True unless STRATA_POLY_WIDE_MMA=0 is set in the environment on CUDA (or overridden via set_override for tests).
+bool enabled() noexcept;
+
+/// Test override: -1 = read env, 0 = force OFF, 1 = force ON.
+void set_override(int mode) noexcept;
+
+/// True when STRATA_POLY_WIDE_FAST_N32=1 is set on CUDA, or auto-promoted by the active CUDA tier default
+/// when unset/empty (or overridden via set_fast_wide_override for tests).
+/// Enables wide-M fast unmasked tiled K-quant MMA (NTILES=2/4) for ncols > 8.
+bool fast_wide_enabled() noexcept;
+
+#if defined(STRATA_GPU_METAL) || defined(STRATA_GPU_SYCL)
+inline bool fast_wide_explicit_enabled() noexcept { return false; }
+#else
+/// True when STRATA_POLY_WIDE_FAST_N32=1 is explicitly set on CUDA (or overridden via
+/// set_fast_wide_override(1) for tests), or when unset and active_cuda_tier_defaults().muse_wide_fast
+/// is enabled (verified Muse-Glimmer tiers). Never falls back to active_cuda_tier_defaults().wide_fast_n32,
+/// keeping dense-only ncols=2..8 / split_k=2 / run_many / fused FFN down strictly opt-in on non-Muse models/tiers.
+bool fast_wide_explicit_enabled() noexcept;
+#endif
+
+/// Test override for STRATA_POLY_WIDE_FAST_N32: -1 = read env / active CUDA tier default, 0 = force OFF, 1 = force ON.
+void set_fast_wide_override(int mode) noexcept;
+
+/// True when deterministic split_k=2 is allowed for wide K-quant fast MMA (gated by fast_wide_explicit_enabled()).
+bool splitk_enabled() noexcept;
+
+/// Test override for wide K-quant split_k=2: -1 = default (ON when fast_wide_explicit_enabled()), 0 = OFF, 1 = ON.
+void set_splitk_override(int mode) noexcept;
+
+#if defined(STRATA_USE_HIP) || defined(__HIP_PLATFORM_AMD__) || defined(__HIPCC__) || defined(STRATA_GPU_METAL) || defined(STRATA_GPU_SYCL)
+inline bool wide_fast_n64_enabled() noexcept { return false; }
+inline void wide_fast_n64_override(int) noexcept {}
+inline bool wide_fast_n64_gt32_enabled() noexcept { return false; }
+inline void wide_fast_n64_gt32_override(int) noexcept {}
+inline bool wide_q6k_r128_enabled() noexcept { return false; }
+inline void wide_q6k_r128_override(int) noexcept {}
+inline bool wide_fast_n2_enabled() noexcept { return false; }
+inline void wide_fast_n2_override(int) noexcept {}
+inline void wide_fast_n2_reset_env_cache_for_test() noexcept {}
+#else
+namespace detail {
+inline constexpr bool parse_wide_exact_one_env(const char* v) noexcept {
+    return v != nullptr && v[0] == '1' && v[1] == '\0';
+}
+inline std::atomic<int>& wide_fast_n64_override_ref() noexcept {
+    static std::atomic<int> ov{-1};
+    return ov;
+}
+inline std::atomic<int>& wide_fast_n64_gt32_override_ref() noexcept {
+    static std::atomic<int> ov{-1};
+    return ov;
+}
+inline std::atomic<int>& wide_q6k_r128_override_ref() noexcept {
+    static std::atomic<int> ov{-1};
+    return ov;
+}
+inline std::atomic<int>& wide_fast_n2_override_ref() noexcept {
+    static std::atomic<int> ov{-1};
+    return ov;
+}
+inline std::atomic<int>& wide_fast_n2_env_cache_ref() noexcept {
+    static std::atomic<int> cached{-1};
+    return cached;
+}
+}  // namespace detail
+
+/// True when STRATA_POLY_WIDE_FAST_N64 is set to a truthy value (non-empty and not "0") on CUDA,
+/// or auto-promoted by the active CUDA tier default when unset/empty (or overridden via
+/// wide_fast_n64_override for tests). Enables 1-pass 64-col K-quant MMA (NTILES=8),
+/// 1-pass 16-col indexed draft head (NTILES=2), and 64-row MTP d_proj_ in draft_rows_of().
+inline bool wide_fast_n64_enabled() noexcept {
+    const int ov = detail::wide_fast_n64_override_ref().load(std::memory_order_relaxed);
+    if (ov >= 0) return ov != 0;
+    const char* v = strata::poly::env::env_nonempty_str("STRATA_POLY_WIDE_FAST_N64");
+    if (v != nullptr) return v[0] != '0';
+#if !defined(STRATA_HIP_GFX906)
+    return cuda_detail::active_cuda_tier_defaults().wide_fast_n64;
+#else
+    return false;
+#endif
+}
+
+/// Test override for STRATA_POLY_WIDE_FAST_N64: -1 = read env (default OFF), 0 = force OFF, 1 = force ON.
+inline void wide_fast_n64_override(int mode) noexcept {
+    detail::wide_fast_n64_override_ref().store(mode, std::memory_order_relaxed);
+}
+
+/// True when auto-promoted by active_cuda_tier_defaults().wide_fast_n64_gt32 on CUDA
+/// (or overridden via wide_fast_n64_gt32_override for tests). Enables 1-pass 64-col K-quant MMA (NTILES=8)
+/// strictly for ncols > 32, leaving ncols <= 32 and indexed draft/MTP paths byte-identical to N32.
+inline bool wide_fast_n64_gt32_enabled() noexcept {
+    const int ov = detail::wide_fast_n64_gt32_override_ref().load(std::memory_order_relaxed);
+    if (ov >= 0) return ov != 0;
+#if !defined(STRATA_HIP_GFX906)
+    return cuda_detail::active_cuda_tier_defaults().wide_fast_n64_gt32;
+#else
+    return false;
+#endif
+}
+
+/// Test override for wide_fast_n64_gt32: -1 = read active CUDA tier default, 0 = force OFF, 1 = force ON.
+inline void wide_fast_n64_gt32_override(int mode) noexcept {
+    detail::wide_fast_n64_gt32_override_ref().store(mode, std::memory_order_relaxed);
+}
+
+/// True on CUDA SM80+ when STRATA_POLY_CUDA_WIDE_Q6K_R128=1 (strictly opt-in, default false).
+/// Enables 1-pass C<=64 indexed Q4_K/Q5_K/Q6_K draft head MMA (NTILES=4/8).
+inline bool wide_q6k_r128_enabled() noexcept {
+    const int ov = detail::wide_q6k_r128_override_ref().load(std::memory_order_relaxed);
+    if (ov >= 0) return ov != 0;
+    static const bool env = []() noexcept {
+        return detail::parse_wide_exact_one_env(strata::poly::env::env_str("STRATA_POLY_CUDA_WIDE_Q6K_R128"));
+    }();
+    return env;
+}
+
+/// Test override for STRATA_POLY_CUDA_WIDE_Q6K_R128: -1 = read env (default OFF), 0 = force OFF, 1 = force ON.
+inline void wide_q6k_r128_override(int mode) noexcept {
+    detail::wide_q6k_r128_override_ref().store(mode, std::memory_order_relaxed);
+}
+
+/// True on CUDA SM80+ when STRATA_POLY_WIDE_MMA_FAST_N2=1 (strictly opt-in, default false;
+/// forced OFF atomically when STRATA_CUDA_AUTOTUNE=0 unless overridden via wide_fast_n2_override).
+/// Extends fast K-quant MMA (Q4_K/Q5_K/Q6_K) down to ncols == 2.
+inline bool wide_fast_n2_enabled() noexcept {
+    const int ov = detail::wide_fast_n2_override_ref().load(std::memory_order_relaxed);
+    if (ov >= 0) return ov != 0;
+#if !defined(STRATA_HIP_GFX906)
+    if (!cuda_detail::cuda_autotune_enabled()) return false;
+#endif
+    int cached = detail::wide_fast_n2_env_cache_ref().load(std::memory_order_relaxed);
+    if (cached < 0) {
+        cached = detail::parse_wide_exact_one_env(strata::poly::env::env_str("STRATA_POLY_WIDE_MMA_FAST_N2")) ? 1 : 0;
+        detail::wide_fast_n2_env_cache_ref().store(cached, std::memory_order_relaxed);
+    }
+    return cached != 0;
+}
+
+/// Test override for STRATA_POLY_WIDE_MMA_FAST_N2: -1 = read env (default OFF), 0 = force OFF, 1 = force ON.
+inline void wide_fast_n2_override(int mode) noexcept {
+    detail::wide_fast_n2_override_ref().store(mode, std::memory_order_relaxed);
+}
+
+/// Resets cached STRATA_POLY_WIDE_MMA_FAST_N2 env state for unit tests mutating process environment variables.
+inline void wide_fast_n2_reset_env_cache_for_test() noexcept {
+    detail::wide_fast_n2_env_cache_ref().store(-1, std::memory_order_relaxed);
+}
+#endif
+
+/// Pure parser for STRATA_POLY_WIDE_MMA_FAST opt-in 3-stage cp.async.ca Q6_K token:
+///   nullptr / "" / "1" / other -> -1 (defer to active_cuda_tier_defaults().wide_q6k_cpasync)
+///   "ca" / "2" (ASCII case-insensitive) -> 1 (explicit ON; keeps fast_kq ON since v[0] != '0')
+///   "0" / "noca" (ASCII case-insensitive) -> 0 (explicit OFF)
+inline int parse_wide_q6k_cpasync_env(const char* v) noexcept {
+    if (v == nullptr || v[0] == '\0') return -1;
+    using strata::poly::env::detail::ieq_literal;
+    if (ieq_literal(v, "ca") || ieq_literal(v, "2")) return 1;
+    if (ieq_literal(v, "0") || ieq_literal(v, "noca")) return 0;
+    return -1;
+}
+
+#if defined(STRATA_USE_HIP) || defined(__HIP_PLATFORM_AMD__) || defined(__HIPCC__) || defined(STRATA_GPU_METAL) || defined(STRATA_GPU_SYCL)
+inline bool q6k_cpasync_enabled() noexcept { return false; }
+inline void set_q6k_cpasync_override(int) noexcept {}
+#else
+/// True when STRATA_POLY_WIDE_MMA_FAST=ca|2 on CUDA, or auto-promoted by
+/// active_cuda_tier_defaults().wide_q6k_cpasync when unset/"1" (or overridden via set_q6k_cpasync_override).
+/// Enables 3-stage aligned 16-byte cp.async.ca SMEM staging in poly_q6k_mma_fast_cpasync_kernel
+/// (default OFF on all tiers; always false on HIP/Metal/SYCL).
+bool q6k_cpasync_enabled() noexcept;
+
+/// Test override for wide Q6_K cp.async.ca: -1 = read env / active tier default, 0 = force OFF, 1 = force ON.
+void set_q6k_cpasync_override(int mode) noexcept;
+#endif
+
+/// True iff `ggml_type` is supported by wide_mmvq's wide MMA kernels: Q8_0 (8), Q4_K (12), Q5_K (13), Q6_K (14).
+constexpr bool type_supported(int ggml_type) noexcept {
+    return ggml_type == 8 || ggml_type == 12 || ggml_type == 13 || ggml_type == 14;
+}
+
+/// True when the active CUDA GPU is SM80+ and has wide masked-MMA kernels compiled for SM80+.
+bool device_supported() noexcept;
+
+/// Pre-initializes capability caches and dynamic SMEM attributes (> 32 KiB) on the active device BEFORE
+/// CUDA Graph capture (safe to call repeatedly; no-op on unsupported devices/backends).
+void warm() noexcept;
+
+/// Zero-spill 4-stage 8-block cp.async.ca Q8_0 MMA kernel for `1 <= ncols <= 8` (Basalt 4a0b1317).
+/// Returns true if launched, false to fall back to native_mmvq.
+bool run_q80_8blk(const void* weights, const void* x_q8_1, float* y,
+                  int n_in, int n_out, int ncols, void* stream);
+
+/// Wide exact masked-MMA MMVQ for `ncols > 8` across Q8_0 (8), Q4_K (12), Q5_K (13), Q6_K (14) (Basalt 48ccd3a5).
+/// Also handles `4 <= ncols <= 8` for Q8_0 via `run_q80_8blk` when `allow_narrow_q80` is true.
+/// Returns true if launched, false to fall back to chunked native_mmvq.
+bool run(int ggml_type, const void* weights, const void* x_q8_1, float* y,
+         int n_in, int n_out, int ncols, void* stream, bool allow_narrow_q80 = true);
+
+/// Segment descriptor for `run_many()` (up to 4 same-type K-quant matrices sharing one `x_q8_1`).
+struct ManySeg {
+    const void* w = nullptr;
+    float* y = nullptr;
+    int n_out = 0;
+};
+
+/// Fused multi-matrix fast unmasked m16n8k32 INT8 TC GEMM for 1..4 same-type (Q4_K/Q5_K/Q6_K) matrices sharing
+/// one `x_q8_1` (active when fast_wide_explicit_enabled() && 2 <= ncols <= 32). Returns false without launching if unsupported.
+bool run_many(int ggml_type, const ManySeg* segs, int n_segs, const void* x_q8_1,
+              int n_in, int ncols, void* stream);
+
+/// Zero-dynamic-SMEM multi-tile fast MMA MMVQ (`NTILES=2` for `9 <= ncols <= 16`, `NTILES=4` for `ncols > 16`)
+/// for Q4_K (12), Q5_K (13), and Q6_K (14) on CUDA SM80+.
+/// Returns true if launched, false on HIP, < sm_80, `ncols < 9`, `(n_in % 256) != 0`, or unsupported types.
+bool run_fast_wide(int ggml_type, const void* weights, const void* x_q8_1, float* y,
+                   int n_in, int n_out, int ncols, void* stream);
+
+}  // namespace strata::poly::wide_mmvq

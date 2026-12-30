@@ -1,0 +1,591 @@
+{
+  "exe": "c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\bin\\strata-poly.exe",
+  "results": [
+    {
+      "arm": "m_t1_b08_en_nocut_def4",
+      "exe": "c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\bin\\strata-poly.exe",
+      "notes": "T=1 + bias 0.80 + en vocab (no conf-cut) + dense q4_k + defer-rank 4",
+      "quality_impact": "bias_080_dense_q4k_defer4",
+      "ok": true,
+      "prompts": {
+        "rust": {
+          "pt": 61,
+          "ct": 512,
+          "prefill_tps": 7.4,
+          "decode_tps": 96.9,
+          "drafts_accepted": "338/534",
+          "accept_pct": 63.3
+        },
+        "python": {
+          "pt": 47,
+          "ct": 512,
+          "prefill_tps": 74.8,
+          "decode_tps": 80.4,
+          "drafts_accepted": "299/526",
+          "accept_pct": 56.8
+        },
+        "ru_tech": {
+          "pt": 103,
+          "ct": 512,
+          "prefill_tps": 105.2,
+          "decode_tps": 82.0,
+          "drafts_accepted": "268/465",
+          "accept_pct": 57.6
+        },
+        "json_schema": {
+          "pt": 54,
+          "ct": 512,
+          "prefill_tps": 86.0,
+          "decode_tps": 96.1,
+          "drafts_accepted": "354/568",
+          "accept_pct": 62.3
+        }
+      },
+      "wall_s": 49.94,
+      "load_s": 13.7,
+      "gpu_experts": 2390,
+      "governor_line": "fastly-v5 governor: mode=auto priority=BelowNormal ram_floor=3584 MiB threads=6",
+      "tmac_line": null,
+      "mean_tps": 88.85,
+      "median_tps": 89.05,
+      "max_tps": 96.9,
+      "avg_accept_pct": 60.0,
+      "tail_sample": "",
+      "ux": {
+        "jit_p95_ms": 0.97,
+        "jit_max_ms": 14.76,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.41,
+        "ram_free_min_gib": 4.14,
+        "vram_free_min_mib": 192,
+        "ws_max_gib": 14.13,
+        "own_faults_per_s": 151843.7
+      },
+      "gpu": {
+        "n": 47,
+        "power_avg_w": 53.9,
+        "power_max_w": 92.9,
+        "temp_max_c": 61.0,
+        "gpu_util_avg": 51.4,
+        "vram_used_max_mib": 7759.0,
+        "vram_free_min_mib": 181.0
+      }
+    },
+    {
+      "arm": "m_t1_b08_densehead_def4",
+      "exe": "c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\bin\\strata-poly.exe",
+      "notes": "T=1 + bias 0.80 + en vocab + dense q4_k+head + defer-rank 4",
+      "quality_impact": "bias_080_densehead_q4k_defer4",
+      "ok": true,
+      "prompts": {
+        "rust": {
+          "pt": 61,
+          "ct": 512,
+          "prefill_tps": 8.4,
+          "decode_tps": 82.3,
+          "drafts_accepted": "288/565",
+          "accept_pct": 51.0
+        },
+        "python": {
+          "pt": 47,
+          "ct": 512,
+          "prefill_tps": 85.7,
+          "decode_tps": 87.8,
+          "drafts_accepted": "283/494",
+          "accept_pct": 57.3
+        },
+        "ru_tech": {
+          "pt": 103,
+          "ct": 512,
+          "prefill_tps": 114.9,
+          "decode_tps": 68.5,
+          "drafts_accepted": "204/495",
+          "accept_pct": 41.2
+        },
+        "json_schema": {
+          "pt": 54,
+          "ct": 512,
+          "prefill_tps": 88.6,
+          "decode_tps": 99.8,
+          "drafts_accepted": "366/721",
+          "accept_pct": 50.8
+        }
+      },
+      "wall_s": 56.8,
+      "load_s": 20.4,
+      "gpu_experts": 2460,
+      "governor_line": "fastly-v5 governor: mode=auto priority=BelowNormal ram_floor=3584 MiB threads=6",
+      "tmac_line": null,
+      "mean_tps": 84.6,
+      "median_tps": 85.05,
+      "max_tps": 99.8,
+      "avg_accept_pct": 50.1,
+      "tail_sample": "",
+      "ux": {
+        "jit_p95_ms": 0.71,
+        "jit_max_ms": 8.65,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.42,
+        "ram_free_min_gib": 4.14,
+        "vram_free_min_mib": 205,
+        "ws_max_gib": 14.19,
+        "own_faults_per_s": 136707.4
+      },
+      "gpu": {
+        "n": 54,
+        "power_avg_w": 51.7,
+        "power_max_w": 94.9,
+        "temp_max_c": 61.0,
+        "gpu_util_avg": 44.0,
+        "vram_used_max_mib": 7735.0,
+        "vram_free_min_mib": 205.0
+      }
+    },
+    {
+      "arm": "m_t1_b12_dense_def4",
+      "exe": "c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\bin\\strata-poly.exe",
+      "notes": "T=1 + bias 1.20 + en vocab + dense q4_k + defer-rank 4",
+      "quality_impact": "bias_120_dense_q4k_defer4",
+      "ok": true,
+      "prompts": {
+        "rust": {
+          "pt": 61,
+          "ct": 512,
+          "prefill_tps": 12.3,
+          "decode_tps": 53.6,
+          "drafts_accepted": "335/483",
+          "accept_pct": 69.4
+        },
+        "python": {
+          "pt": 47,
+          "ct": 512,
+          "prefill_tps": 39.9,
+          "decode_tps": 56.6,
+          "drafts_accepted": "332/553",
+          "accept_pct": 60.0
+        },
+        "ru_tech": {
+          "pt": 103,
+          "ct": 512,
+          "prefill_tps": 56.8,
+          "decode_tps": 59.2,
+          "drafts_accepted": "138/444",
+          "accept_pct": 31.1
+        },
+        "json_schema": {
+          "pt": 54,
+          "ct": 512,
+          "prefill_tps": 86.9,
+          "decode_tps": 118.0,
+          "drafts_accepted": "379/673",
+          "accept_pct": 56.3
+        }
+      },
+      "wall_s": 57.19,
+      "load_s": 14.5,
+      "gpu_experts": 2390,
+      "governor_line": "fastly-v5 governor: mode=auto priority=BelowNormal ram_floor=3584 MiB threads=6",
+      "tmac_line": null,
+      "mean_tps": 71.85,
+      "median_tps": 57.9,
+      "max_tps": 118.0,
+      "avg_accept_pct": 54.2,
+      "tail_sample": "",
+      "ux": {
+        "jit_p95_ms": 0.63,
+        "jit_max_ms": 7.41,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.41,
+        "ram_free_min_gib": 4.79,
+        "vram_free_min_mib": 194,
+        "ws_max_gib": 13.56,
+        "own_faults_per_s": 130226.9
+      },
+      "gpu": {
+        "n": 54,
+        "power_avg_w": 52.8,
+        "power_max_w": 97.9,
+        "temp_max_c": 63.0,
+        "gpu_util_avg": 51.3,
+        "vram_used_max_mib": 7734.0,
+        "vram_free_min_mib": 206.0
+      }
+    },
+    {
+      "arm": "m_t1_b16_dense_def4",
+      "exe": "c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\bin\\strata-poly.exe",
+      "notes": "T=1 + bias 1.60 + en vocab + dense q4_k + defer-rank 4",
+      "quality_impact": "bias_160_dense_q4k_defer4",
+      "ok": true,
+      "prompts": {
+        "rust": {
+          "pt": 61,
+          "ct": 512,
+          "prefill_tps": 7.8,
+          "decode_tps": 87.5,
+          "drafts_accepted": "309/519",
+          "accept_pct": 59.5
+        },
+        "python": {
+          "pt": 47,
+          "ct": 512,
+          "prefill_tps": 85.1,
+          "decode_tps": 93.1,
+          "drafts_accepted": "305/511",
+          "accept_pct": 59.7
+        },
+        "ru_tech": {
+          "pt": 103,
+          "ct": 512,
+          "prefill_tps": 110.4,
+          "decode_tps": 81.5,
+          "drafts_accepted": "259/518",
+          "accept_pct": 50.0
+        },
+        "json_schema": {
+          "pt": 54,
+          "ct": 512,
+          "prefill_tps": 87.1,
+          "decode_tps": 112.8,
+          "drafts_accepted": "381/653",
+          "accept_pct": 58.3
+        }
+      },
+      "wall_s": 49.3,
+      "load_s": 14.8,
+      "gpu_experts": 2390,
+      "governor_line": "fastly-v5 governor: mode=auto priority=BelowNormal ram_floor=3584 MiB threads=6",
+      "tmac_line": null,
+      "mean_tps": 93.72,
+      "median_tps": 90.3,
+      "max_tps": 112.8,
+      "avg_accept_pct": 56.9,
+      "tail_sample": "",
+      "ux": {
+        "jit_p95_ms": 0.77,
+        "jit_max_ms": 7.74,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.45,
+        "ram_free_min_gib": 4.23,
+        "vram_free_min_mib": 206,
+        "ws_max_gib": 14.12,
+        "own_faults_per_s": 150459.5
+      },
+      "gpu": {
+        "n": 47,
+        "power_avg_w": 53.9,
+        "power_max_w": 96.4,
+        "temp_max_c": 62.0,
+        "gpu_util_avg": 45.9,
+        "vram_used_max_mib": 7746.0,
+        "vram_free_min_mib": 194.0
+      }
+    },
+    {
+      "arm": "m_t1_b08_skip005",
+      "exe": "c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\bin\\strata-poly.exe",
+      "notes": "T=1 + bias 0.80 + gpu-skip-weight 0.05 + dense q4_k + defer-rank 4",
+      "quality_impact": "bias_080_skip005_dense_q4k",
+      "ok": false,
+      "prompts": {},
+      "error": "rc=1: fastly-v5 governor: mode=auto priority=BelowNormal ram_floor=3584 MiB threads=6 strata-poly: --gpu-skip-weight and --gpu-route-top are only supported on Metal builds "
+    },
+    {
+      "arm": "m_loop_t2_b08_dense_def",
+      "exe": "c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\bin\\strata-poly.exe",
+      "notes": "Looped-Qwen4 v4 (T=2) + bias 0.80 + cyr + conf-cut + dense q4_k + defer-rank 4",
+      "quality_impact": "loop_t2_bias_080_dense_def4",
+      "ok": true,
+      "prompts": {
+        "rust": {
+          "pt": 61,
+          "ct": 41,
+          "prefill_tps": 7.3,
+          "decode_tps": 42.6,
+          "drafts_accepted": "14/27",
+          "accept_pct": 51.9
+        },
+        "python": {
+          "pt": 47,
+          "ct": 512,
+          "prefill_tps": 68.6,
+          "decode_tps": 61.5,
+          "drafts_accepted": "250/323",
+          "accept_pct": 77.4
+        },
+        "ru_tech": {
+          "pt": 103,
+          "ct": 512,
+          "prefill_tps": 82.5,
+          "decode_tps": 56.4,
+          "drafts_accepted": "166/274",
+          "accept_pct": 60.6
+        },
+        "json_schema": {
+          "pt": 54,
+          "ct": 512,
+          "prefill_tps": 71.0,
+          "decode_tps": 80.6,
+          "drafts_accepted": "325/407",
+          "accept_pct": 79.9
+        }
+      },
+      "wall_s": 52.82,
+      "load_s": 14.5,
+      "gpu_experts": 2198,
+      "governor_line": "fastly-v5 governor: mode=auto priority=BelowNormal ram_floor=3584 MiB threads=6",
+      "tmac_line": null,
+      "mean_tps": 60.27,
+      "median_tps": 58.95,
+      "max_tps": 80.6,
+      "avg_accept_pct": 67.5,
+      "tail_sample": "",
+      "ux": {
+        "jit_p95_ms": 0.61,
+        "jit_max_ms": 7.8,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.41,
+        "ram_free_min_gib": 4.46,
+        "vram_free_min_mib": 194,
+        "ws_max_gib": 13.91,
+        "own_faults_per_s": 141015.1
+      },
+      "gpu": {
+        "n": 50,
+        "power_avg_w": 55.3,
+        "power_max_w": 96.9,
+        "temp_max_c": 61.0,
+        "gpu_util_avg": 52.2,
+        "vram_used_max_mib": 7734.0,
+        "vram_free_min_mib": 206.0
+      }
+    },
+    {
+      "arm": "m_loop_t2_b08_en_nocut",
+      "exe": "c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\bin\\strata-poly.exe",
+      "notes": "Looped-Qwen4 v4 (T=2) + bias 0.80 + en (no conf-cut) + dense q4_k + defer-rank 4",
+      "quality_impact": "loop_t2_bias_080_dense_def4",
+      "ok": true,
+      "prompts": {
+        "rust": {
+          "pt": 61,
+          "ct": 512,
+          "prefill_tps": 7.9,
+          "decode_tps": 64.8,
+          "drafts_accepted": "317/490",
+          "accept_pct": 64.7
+        },
+        "python": {
+          "pt": 47,
+          "ct": 512,
+          "prefill_tps": 69.6,
+          "decode_tps": 76.5,
+          "drafts_accepted": "319/485",
+          "accept_pct": 65.8
+        },
+        "ru_tech": {
+          "pt": 103,
+          "ct": 512,
+          "prefill_tps": 97.5,
+          "decode_tps": 55.5,
+          "drafts_accepted": "220/534",
+          "accept_pct": 41.2
+        },
+        "json_schema": {
+          "pt": 54,
+          "ct": 512,
+          "prefill_tps": 73.3,
+          "decode_tps": 75.4,
+          "drafts_accepted": "345/560",
+          "accept_pct": 61.6
+        }
+      },
+      "wall_s": 58.0,
+      "load_s": 14.7,
+      "gpu_experts": 2209,
+      "governor_line": "fastly-v5 governor: mode=auto priority=BelowNormal ram_floor=3584 MiB threads=6",
+      "tmac_line": null,
+      "mean_tps": 68.05,
+      "median_tps": 70.1,
+      "max_tps": 76.5,
+      "avg_accept_pct": 58.3,
+      "tail_sample": "",
+      "ux": {
+        "jit_p95_ms": 0.7,
+        "jit_max_ms": 7.87,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.45,
+        "ram_free_min_gib": 4.01,
+        "vram_free_min_mib": 205,
+        "ws_max_gib": 14.33,
+        "own_faults_per_s": 129143.4
+      },
+      "gpu": {
+        "n": 55,
+        "power_avg_w": 60.6,
+        "power_max_w": 97.9,
+        "temp_max_c": 61.0,
+        "gpu_util_avg": 54.6,
+        "vram_used_max_mib": 7735.0,
+        "vram_free_min_mib": 205.0
+      }
+    },
+    {
+      "arm": "m_loop_t2_b12_dense_def",
+      "exe": "c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\bin\\strata-poly.exe",
+      "notes": "Looped-Qwen4 v4 (T=2) + bias 1.20 + en + dense q4_k + defer-rank 4",
+      "quality_impact": "loop_t2_bias_120_dense_def4",
+      "ok": true,
+      "prompts": {
+        "rust": {
+          "pt": 61,
+          "ct": 512,
+          "prefill_tps": 8.0,
+          "decode_tps": 62.1,
+          "drafts_accepted": "312/568",
+          "accept_pct": 54.9
+        },
+        "python": {
+          "pt": 47,
+          "ct": 512,
+          "prefill_tps": 68.0,
+          "decode_tps": 65.8,
+          "drafts_accepted": "278/504",
+          "accept_pct": 55.2
+        },
+        "ru_tech": {
+          "pt": 103,
+          "ct": 512,
+          "prefill_tps": 93.7,
+          "decode_tps": 57.4,
+          "drafts_accepted": "218/482",
+          "accept_pct": 45.2
+        },
+        "json_schema": {
+          "pt": 54,
+          "ct": 512,
+          "prefill_tps": 73.1,
+          "decode_tps": 78.2,
+          "drafts_accepted": "333/514",
+          "accept_pct": 64.8
+        }
+      },
+      "wall_s": 58.39,
+      "load_s": 14.1,
+      "gpu_experts": 2210,
+      "governor_line": "fastly-v5 governor: mode=auto priority=BelowNormal ram_floor=3584 MiB threads=6",
+      "tmac_line": null,
+      "mean_tps": 65.88,
+      "median_tps": 63.95,
+      "max_tps": 78.2,
+      "avg_accept_pct": 55.0,
+      "tail_sample": "",
+      "ux": {
+        "jit_p95_ms": 0.65,
+        "jit_max_ms": 8.5,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.45,
+        "ram_free_min_gib": 4.05,
+        "vram_free_min_mib": 205,
+        "ws_max_gib": 14.27,
+        "own_faults_per_s": 127504.1
+      },
+      "gpu": {
+        "n": 55,
+        "power_avg_w": 60.6,
+        "power_max_w": 98.2,
+        "temp_max_c": 62.0,
+        "gpu_util_avg": 54.7,
+        "vram_used_max_mib": 7735.0,
+        "vram_free_min_mib": 205.0
+      }
+    },
+    {
+      "arm": "m_loop_t2_b16_densehead",
+      "exe": "c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\bin\\strata-poly.exe",
+      "notes": "Looped-Qwen4 v4 (T=2) + bias 1.60 + en + dense q4_k+head + defer-rank 4",
+      "quality_impact": "loop_t2_bias_160_densehead_def4",
+      "ok": true,
+      "prompts": {
+        "rust": {
+          "pt": 61,
+          "ct": 512,
+          "prefill_tps": 7.3,
+          "decode_tps": 67.3,
+          "drafts_accepted": "305/505",
+          "accept_pct": 60.4
+        },
+        "python": {
+          "pt": 47,
+          "ct": 512,
+          "prefill_tps": 70.9,
+          "decode_tps": 68.0,
+          "drafts_accepted": "289/500",
+          "accept_pct": 57.8
+        },
+        "ru_tech": {
+          "pt": 103,
+          "ct": 512,
+          "prefill_tps": 90.1,
+          "decode_tps": 118.8,
+          "drafts_accepted": "389/450",
+          "accept_pct": 86.4
+        },
+        "json_schema": {
+          "pt": 54,
+          "ct": 512,
+          "prefill_tps": 75.5,
+          "decode_tps": 75.1,
+          "drafts_accepted": "320/555",
+          "accept_pct": 57.7
+        }
+      },
+      "wall_s": 60.18,
+      "load_s": 20.6,
+      "gpu_experts": 2280,
+      "governor_line": "fastly-v5 governor: mode=auto priority=BelowNormal ram_floor=3584 MiB threads=6",
+      "tmac_line": null,
+      "mean_tps": 82.3,
+      "median_tps": 71.55,
+      "max_tps": 118.8,
+      "avg_accept_pct": 65.6,
+      "tail_sample": "",
+      "ux": {
+        "jit_p95_ms": 0.74,
+        "jit_max_ms": 18.35,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.46,
+        "ram_free_min_gib": 3.99,
+        "vram_free_min_mib": 201,
+        "ws_max_gib": 14.33,
+        "own_faults_per_s": 125497.1
+      },
+      "gpu": {
+        "n": 57,
+        "power_avg_w": 53.2,
+        "power_max_w": 98.2,
+        "temp_max_c": 62.0,
+        "gpu_util_avg": 47.8,
+        "vram_used_max_mib": 7739.0,
+        "vram_free_min_mib": 201.0
+      }
+    },
+    {
+      "arm": "m_loop_t2_b12_skip005",
+      "exe": "c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\bin\\strata-poly.exe",
+      "notes": "Looped-Qwen4 v4 (T=2) + bias 1.20 + gpu-skip-weight 0.05 + en + dense q4_k + defer-rank 4",
+      "quality_impact": "loop_t2_bias_120_skip005_dense",
+      "ok": false,
+      "prompts": {},
+      "error": "rc=1: fastly-v5 governor: mode=auto priority=BelowNormal ram_floor=3584 MiB threads=6 strata-poly: --gpu-skip-weight and --gpu-route-top are only supported on Metal builds "
+    }
+  ]
+}

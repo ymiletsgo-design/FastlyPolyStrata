@@ -1,0 +1,61 @@
+# NVIDIA NOCA agent configuration for WSL2 Ubuntu pointing at FastlyLocalAI v5 (FastlyPolyStrata)
+# running uncensored Agent-Venus-35BA3B-Heretic-max (Q4_K_M + Elastic 0.49s GPU Vision + DFlash2 + SSD KV).
+#
+# Quick start on Windows host:
+#   .\scratch\start_fastly_v5_venus.ps1 -CacheName noca -Governor auto
+#   (add -LoopPasses 2 for deep reasoning / multi-step planning!)
+#
+# Inside WSL2:
+#   export NOCA_AGENT_MODELS__DEFAULT__API_KEY="local-dummy"
+#   export NOCA_AGENT_SERVICES__AUTH_TOKEN="<your-controller-token>"
+#   (Windows 127.0.0.1:18241 is mirrored automatically to WSL2 localhost.)
+
+state_dir = "./noca-fastly-v5-state"
+
+[models.default]
+api = "chat"
+# Matches NOCA's built-in `_QWEN_FLAT` compatibility profile in agent/src/noca_agent/compatibility.py
+model = "agent-venus-35ba3b-heretic-max"
+base_url = "http://127.0.0.1:18241/v1"
+context_window = 65536
+max_output_tokens = 2048
+temperature = 0.0
+reasoning_effort = "low"
+stream = true
+flat_actions = true
+constrained_planner_schema = true
+repair_json_arguments = true
+parallel_tool_calls = false
+
+[models.planner]
+api = "chat"
+model = "agent-venus-35ba3b-heretic-max"
+base_url = "http://127.0.0.1:18241/v1"
+context_window = 65536
+max_output_tokens = 1536
+reasoning_effort = "medium"
+stream = true
+
+[models.computer_use]
+api = "chat"
+model = "agent-venus-35ba3b-heretic-max"
+base_url = "http://127.0.0.1:18241/v1"
+context_window = 65536
+max_output_tokens = 512
+# Instant UI click/type actions: ~0.49s GPU vision + ~1.4s MMA prefill + fast DFlash2 JSON action
+reasoning_effort = "none"
+stream = true
+flat_actions = true
+
+[services]
+base_host = "127.0.0.1"
+computer_use_port = 8000
+browser_port = 8001
+terminal_use_port = 8002
+ca_file = "/path/to/windows-controller-ca.pem"
+
+[parser]
+enabled = false
+
+[limits]
+request_timeout_seconds = 180
