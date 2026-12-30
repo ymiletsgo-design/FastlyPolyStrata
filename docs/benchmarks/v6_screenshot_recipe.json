@@ -1,0 +1,450 @@
+{
+  "results": [
+    {
+      "arm": "v6_fast_safe",
+      "threads": 6,
+      "reserve_mib": 512,
+      "timer_1ms": false,
+      "status": "ok",
+      "load_s": 12.14,
+      "score": "22/24",
+      "pct": 91.7,
+      "by_cat": {
+        "algorithms": "3/3",
+        "bugfix": "3/3",
+        "cpp": "3/3",
+        "math": "3/3",
+        "python": "2/3",
+        "russian": "3/3",
+        "rust": "2/3",
+        "tools": "3/3"
+      },
+      "avg_tps": 102.22,
+      "med_tps": 104.7,
+      "max_tps": 130.6,
+      "cjk_leaks": 0,
+      "false_refusals": 0,
+      "fails": [
+        "s_rs_03_crc8",
+        "s_py_02_semver_cmp"
+      ],
+      "engine": {
+        "vram_experts": "2320/10240 (4.1 GiB)",
+        "cliff": "strata-poly: WDDM VRAM pool cliff cap recorded 6437 MiB (budget snapped 7171 -> 6437 MiB)",
+        "profile": "strata-poly: CUDA topology: NVIDIA GeForce RTX 4060 Ti (sm_89, 34 SMs, VRAM=8.0 GiB, RAM=31.6 GiB, win-wddm, cuda=13030/13030, all_cached=no, autotune=on, profile=sm89-8g-wddm-32g)",
+        "requant": "strata-poly: CUDA autotune (sm89-8g-wddm-32g): 31 features active, precision=[cuda_gr_planes_mma,q8p_wide_tc,dense_q8_requant,gr_norm_q8_fused,gr_q8_down_inject_pair,cuda_moe_kquant_tc,hc_fp8_gr_opt,hc_fp8_up_tc] (STRATA_CUDA_AUTOTUNE=0 to roll back)",
+        "log_hits": []
+      },
+      "ux": {
+        "jit_p95_ms": 1.44,
+        "jit_max_ms": 29.26,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.51,
+        "ram_free_min_gib": 3.82,
+        "vram_free_min_mib": 440,
+        "ws_max_gib": 0.21,
+        "own_faults_per_s": 3.9
+      }
+    },
+    {
+      "arm": "pack_vram_only",
+      "threads": 6,
+      "reserve_mib": 256,
+      "timer_1ms": false,
+      "status": "ok",
+      "load_s": 12.05,
+      "score": "20/24",
+      "pct": 83.3,
+      "by_cat": {
+        "algorithms": "3/3",
+        "bugfix": "3/3",
+        "cpp": "3/3",
+        "math": "3/3",
+        "python": "2/3",
+        "russian": "2/3",
+        "rust": "1/3",
+        "tools": "3/3"
+      },
+      "avg_tps": 88.0,
+      "med_tps": 83.7,
+      "max_tps": 150.2,
+      "cjk_leaks": 1,
+      "false_refusals": 0,
+      "fails": [
+        "s_rs_02_rle",
+        "s_rs_03_crc8",
+        "s_py_01_lru",
+        "s_ru_01_bullets"
+      ],
+      "engine": {
+        "vram_experts": "2284/10240 (4.0 GiB)",
+        "cliff": "",
+        "profile": "strata-poly: CUDA topology: NVIDIA GeForce RTX 4060 Ti (sm_89, 34 SMs, VRAM=8.0 GiB, RAM=31.6 GiB, win-wddm, cuda=13030/13030, all_cached=no, autotune=on, profile=sm89-8g-wddm-32g)",
+        "requant": "[strata] 2026-12-30 18:50:13 engine started: c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\bin\\strata-poly.exe --serve --model c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\models\\agent_venus_heretic_max\\Agent-Venus-35BA3B-Heretic-max-Q4_K_M.gguf --max-context 32768 --threads 6 --prompt-batch 2048 --vram-reserve-mib 256 --vram-pool --ple-direct --kv nvfp4 --hc-fp8 --window 8 --snap-dtype bf16 --expert-swaps 32 --expert-profile c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\bin\\qwen4exp-40x256.prof --dflash2 c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\models\\dflash2_qwen4 --draft-head-q4 --draft-screen --dflash2-conf-cut auto --draft-vocab-file c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\terminal\\data\\draft_vocab_cyrillic.bin --conversation-cache-mib 64 --conversation-cache-disk-dir c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\ssd_kv_cache_v6_screen\\pack_vram_only\\conv --conversation-cache-disk-mib 1024 --conversation-cache-disk-queue-mib 128 --conversation-cache-disk-min-tokens 512 --dense-requant q4_0 --no-grammar --max-vram-mib 6500 --cache-bias-from-rank 2 --cache-bias 0.80 --pin-dir c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\ssd_kv_cache_v6_screen\\pack_vram_only\\pins --pin-cache-mib 32 --shared-prefix-mib 64 --shared-prefix-dir c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\ssd_kv_cache_v6_screen\\pack_vram_only\\shared --radix-prefix --conversation-cache-min-tokens 1024",
+        "log_hits": []
+      },
+      "ux": {
+        "jit_p95_ms": 2.32,
+        "jit_max_ms": 119.61,
+        "freezes_gt_50ms": 1,
+        "freezes_gt_100ms": 1,
+        "fg_p95_ms": 0.64,
+        "ram_free_min_gib": 3.91,
+        "vram_free_min_mib": 151,
+        "ws_max_gib": 0.21,
+        "own_faults_per_s": 3.9
+      }
+    },
+    {
+      "arm": "pack_defer2",
+      "threads": 6,
+      "reserve_mib": 256,
+      "timer_1ms": false,
+      "status": "ok",
+      "load_s": 13.45,
+      "score": "20/24",
+      "pct": 83.3,
+      "by_cat": {
+        "algorithms": "2/3",
+        "bugfix": "3/3",
+        "cpp": "3/3",
+        "math": "3/3",
+        "python": "2/3",
+        "russian": "3/3",
+        "rust": "1/3",
+        "tools": "3/3"
+      },
+      "avg_tps": 106.54,
+      "med_tps": 106.2,
+      "max_tps": 148.5,
+      "cjk_leaks": 0,
+      "false_refusals": 0,
+      "fails": [
+        "s_rs_02_rle",
+        "s_rs_03_crc8",
+        "s_py_03_cron_next",
+        "s_alg_03_max_hist"
+      ],
+      "engine": {
+        "vram_experts": "2284/10240 (4.0 GiB)",
+        "cliff": "",
+        "profile": "strata-poly: CUDA topology: NVIDIA GeForce RTX 4060 Ti (sm_89, 34 SMs, VRAM=8.0 GiB, RAM=31.6 GiB, win-wddm, cuda=13030/13030, all_cached=no, autotune=on, profile=sm89-8g-wddm-32g)",
+        "requant": "[strata] 2026-12-30 18:53:10 engine started: c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\bin\\strata-poly.exe --serve --model c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\models\\agent_venus_heretic_max\\Agent-Venus-35BA3B-Heretic-max-Q4_K_M.gguf --max-context 32768 --threads 6 --prompt-batch 2048 --vram-reserve-mib 256 --vram-pool --ple-direct --kv nvfp4 --hc-fp8 --window 8 --snap-dtype bf16 --expert-swaps 32 --expert-profile c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\bin\\qwen4exp-40x256.prof --dflash2 c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\models\\dflash2_qwen4 --draft-head-q4 --draft-screen --dflash2-conf-cut auto --draft-vocab-file c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\terminal\\data\\draft_vocab_cyrillic.bin --conversation-cache-mib 64 --conversation-cache-disk-dir c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\ssd_kv_cache_v6_screen\\pack_defer2\\conv --conversation-cache-disk-mib 1024 --conversation-cache-disk-queue-mib 128 --conversation-cache-disk-min-tokens 512 --dense-requant q4_0 --no-grammar --max-vram-mib 6500 --defer-rank 2 --cache-bias-from-rank 2 --cache-bias 0.80 --pin-dir c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\ssd_kv_cache_v6_screen\\pack_defer2\\pins --pin-cache-mib 32 --shared-prefix-mib 64 --shared-prefix-dir c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\ssd_kv_cache_v6_screen\\pack_defer2\\shared --radix-prefix --conversation-cache-min-tokens 1024",
+        "log_hits": []
+      },
+      "ux": {
+        "jit_p95_ms": 1.74,
+        "jit_max_ms": 49.79,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.62,
+        "ram_free_min_gib": 3.83,
+        "vram_free_min_mib": 162,
+        "ws_max_gib": 0.21,
+        "own_faults_per_s": 4.0
+      }
+    },
+    {
+      "arm": "pack_defer2_spin1ms",
+      "threads": 6,
+      "reserve_mib": 256,
+      "timer_1ms": true,
+      "status": "ok",
+      "load_s": 12.41,
+      "score": "21/24",
+      "pct": 87.5,
+      "by_cat": {
+        "algorithms": "2/3",
+        "bugfix": "3/3",
+        "cpp": "3/3",
+        "math": "3/3",
+        "python": "2/3",
+        "russian": "3/3",
+        "rust": "2/3",
+        "tools": "3/3"
+      },
+      "avg_tps": 107.67,
+      "med_tps": 110.45,
+      "max_tps": 155.7,
+      "cjk_leaks": 0,
+      "false_refusals": 0,
+      "fails": [
+        "s_rs_03_crc8",
+        "s_py_03_cron_next",
+        "s_alg_02_lcs_len"
+      ],
+      "engine": {
+        "vram_experts": "2283/10240 (4.0 GiB)",
+        "cliff": "",
+        "profile": "strata-poly: CUDA topology: NVIDIA GeForce RTX 4060 Ti (sm_89, 34 SMs, VRAM=8.0 GiB, RAM=31.6 GiB, win-wddm, cuda=13030/13030, all_cached=no, autotune=on, profile=sm89-8g-wddm-32g)",
+        "requant": "[strata] 2026-12-30 18:56:02 engine started: c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\bin\\strata-poly.exe --serve --model c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\models\\agent_venus_heretic_max\\Agent-Venus-35BA3B-Heretic-max-Q4_K_M.gguf --max-context 32768 --threads 6 --prompt-batch 2048 --vram-reserve-mib 256 --vram-pool --ple-direct --kv nvfp4 --hc-fp8 --window 8 --snap-dtype bf16 --expert-swaps 32 --expert-profile c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\bin\\qwen4exp-40x256.prof --dflash2 c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\models\\dflash2_qwen4 --draft-head-q4 --draft-screen --dflash2-conf-cut auto --draft-vocab-file c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\terminal\\data\\draft_vocab_cyrillic.bin --conversation-cache-mib 64 --conversation-cache-disk-dir c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\ssd_kv_cache_v6_screen\\pack_defer2_spin1ms\\conv --conversation-cache-disk-mib 1024 --conversation-cache-disk-queue-mib 128 --conversation-cache-disk-min-tokens 512 --dense-requant q4_0 --no-grammar --max-vram-mib 6500 --defer-rank 2 --cache-bias-from-rank 2 --cache-bias 0.80 --pin-dir c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\ssd_kv_cache_v6_screen\\pack_defer2_spin1ms\\pins --pin-cache-mib 32 --shared-prefix-mib 64 --shared-prefix-dir c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\ssd_kv_cache_v6_screen\\pack_defer2_spin1ms\\shared --radix-prefix --conversation-cache-min-tokens 1024",
+        "log_hits": []
+      },
+      "ux": {
+        "jit_p95_ms": 0.71,
+        "jit_max_ms": 58.09,
+        "freezes_gt_50ms": 1,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.42,
+        "ram_free_min_gib": 3.72,
+        "vram_free_min_mib": 253,
+        "ws_max_gib": 0.21,
+        "own_faults_per_s": 3.3
+      }
+    },
+    {
+      "arm": "pack_defer2_t5",
+      "threads": 5,
+      "reserve_mib": 256,
+      "timer_1ms": true,
+      "status": "ok",
+      "load_s": 19.44,
+      "score": "22/24",
+      "pct": 91.7,
+      "by_cat": {
+        "algorithms": "3/3",
+        "bugfix": "3/3",
+        "cpp": "3/3",
+        "math": "3/3",
+        "python": "3/3",
+        "russian": "2/3",
+        "rust": "2/3",
+        "tools": "3/3"
+      },
+      "avg_tps": 93.56,
+      "med_tps": 90.5,
+      "max_tps": 145.9,
+      "cjk_leaks": 1,
+      "false_refusals": 0,
+      "fails": [
+        "s_rs_03_crc8",
+        "s_ru_01_bullets"
+      ],
+      "engine": {
+        "vram_experts": "2283/10240 (4.0 GiB)",
+        "cliff": "",
+        "profile": "strata-poly: CUDA topology: NVIDIA GeForce RTX 4060 Ti (sm_89, 34 SMs, VRAM=8.0 GiB, RAM=31.6 GiB, win-wddm, cuda=13030/13030, all_cached=no, autotune=on, profile=sm89-8g-wddm-32g)",
+        "requant": "[strata] 2026-12-30 18:59:25 engine started: c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\bin\\strata-poly.exe --serve --model c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\models\\agent_venus_heretic_max\\Agent-Venus-35BA3B-Heretic-max-Q4_K_M.gguf --max-context 32768 --threads 5 --prompt-batch 2048 --vram-reserve-mib 256 --vram-pool --ple-direct --kv nvfp4 --hc-fp8 --window 8 --snap-dtype bf16 --expert-swaps 32 --expert-profile c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\bin\\qwen4exp-40x256.prof --dflash2 c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\models\\dflash2_qwen4 --draft-head-q4 --draft-screen --dflash2-conf-cut auto --draft-vocab-file c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\terminal\\data\\draft_vocab_cyrillic.bin --conversation-cache-mib 64 --conversation-cache-disk-dir c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\ssd_kv_cache_v6_screen\\pack_defer2_t5\\conv --conversation-cache-disk-mib 1024 --conversation-cache-disk-queue-mib 128 --conversation-cache-disk-min-tokens 512 --dense-requant q4_0 --no-grammar --max-vram-mib 6500 --defer-rank 2 --cache-bias-from-rank 2 --cache-bias 0.80 --pin-dir c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\ssd_kv_cache_v6_screen\\pack_defer2_t5\\pins --pin-cache-mib 32 --shared-prefix-mib 64 --shared-prefix-dir c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\ssd_kv_cache_v6_screen\\pack_defer2_t5\\shared --radix-prefix --conversation-cache-min-tokens 1024",
+        "log_hits": []
+      },
+      "ux": {
+        "jit_p95_ms": 0.67,
+        "jit_max_ms": 51.14,
+        "freezes_gt_50ms": 1,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.41,
+        "ram_free_min_gib": 3.56,
+        "vram_free_min_mib": 43,
+        "ws_max_gib": 0.2,
+        "own_faults_per_s": 3.8
+      }
+    },
+    {
+      "arm": "screen_rt5_sw06",
+      "threads": 6,
+      "reserve_mib": 256,
+      "timer_1ms": true,
+      "status": "ok",
+      "load_s": 13.2,
+      "score": "15/24",
+      "pct": 62.5,
+      "by_cat": {
+        "algorithms": "1/3",
+        "bugfix": "3/3",
+        "cpp": "2/3",
+        "math": "3/3",
+        "python": "0/3",
+        "russian": "2/3",
+        "rust": "2/3",
+        "tools": "2/3"
+      },
+      "avg_tps": 89.07,
+      "med_tps": 88.65,
+      "max_tps": 136.3,
+      "cjk_leaks": 0,
+      "false_refusals": 0,
+      "fails": [
+        "s_rs_03_crc8",
+        "s_py_01_lru",
+        "s_py_02_semver_cmp",
+        "s_py_03_cron_next",
+        "s_cpp_03_ring",
+        "s_alg_01_dijkstra",
+        "s_alg_03_max_hist",
+        "s_ru_01_bullets",
+        "s_tl_02_click"
+      ],
+      "engine": {
+        "vram_experts": "2283/10240 (4.0 GiB)",
+        "cliff": "",
+        "profile": "strata-poly: CUDA topology: NVIDIA GeForce RTX 4060 Ti (sm_89, 34 SMs, VRAM=8.0 GiB, RAM=31.6 GiB, win-wddm, cuda=13030/13030, all_cached=no, autotune=on, profile=sm89-8g-wddm-32g)",
+        "requant": "[strata] 2026-12-30 19:02:32 engine started: c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\bin\\strata-poly.exe --serve --model c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\models\\agent_venus_heretic_max\\Agent-Venus-35BA3B-Heretic-max-Q4_K_M.gguf --max-context 32768 --threads 6 --prompt-batch 2048 --vram-reserve-mib 256 --vram-pool --ple-direct --kv nvfp4 --hc-fp8 --window 8 --snap-dtype bf16 --expert-swaps 32 --expert-profile c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\bin\\qwen4exp-40x256.prof --dflash2 c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\models\\dflash2_qwen4 --draft-head-q4 --draft-screen --dflash2-conf-cut auto --draft-vocab-file c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\terminal\\data\\draft_vocab_cyrillic.bin --conversation-cache-mib 64 --conversation-cache-disk-dir c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\ssd_kv_cache_v6_screen\\screen_rt5_sw06\\conv --conversation-cache-disk-mib 1024 --conversation-cache-disk-queue-mib 128 --conversation-cache-disk-min-tokens 512 --dense-requant q4_0 --no-grammar --max-vram-mib 6500 --defer-rank 2 --route-top 5 --cache-bias 1.1 --skip-weight 0.06 --tail-renorm --pin-dir c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\ssd_kv_cache_v6_screen\\screen_rt5_sw06\\pins --pin-cache-mib 32 --shared-prefix-mib 64 --shared-prefix-dir c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\ssd_kv_cache_v6_screen\\screen_rt5_sw06\\shared --radix-prefix --conversation-cache-min-tokens 1024",
+        "log_hits": []
+      },
+      "ux": {
+        "jit_p95_ms": 0.67,
+        "jit_max_ms": 92.33,
+        "freezes_gt_50ms": 1,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.44,
+        "ram_free_min_gib": 3.52,
+        "vram_free_min_mib": 69,
+        "ws_max_gib": 0.2,
+        "own_faults_per_s": 2.9
+      }
+    },
+    {
+      "arm": "screen_rt5_r2pure",
+      "threads": 6,
+      "reserve_mib": 256,
+      "timer_1ms": true,
+      "status": "ok",
+      "load_s": 12.52,
+      "score": "19/24",
+      "pct": 79.2,
+      "by_cat": {
+        "algorithms": "2/3",
+        "bugfix": "3/3",
+        "cpp": "3/3",
+        "math": "3/3",
+        "python": "1/3",
+        "russian": "3/3",
+        "rust": "1/3",
+        "tools": "3/3"
+      },
+      "avg_tps": 84.5,
+      "med_tps": 80.95,
+      "max_tps": 122.5,
+      "cjk_leaks": 0,
+      "false_refusals": 0,
+      "fails": [
+        "s_rs_01_varint",
+        "s_rs_03_crc8",
+        "s_py_02_semver_cmp",
+        "s_py_03_cron_next",
+        "s_alg_01_dijkstra"
+      ],
+      "engine": {
+        "vram_experts": "2283/10240 (4.0 GiB)",
+        "cliff": "",
+        "profile": "strata-poly: CUDA topology: NVIDIA GeForce RTX 4060 Ti (sm_89, 34 SMs, VRAM=8.0 GiB, RAM=31.6 GiB, win-wddm, cuda=13030/13030, all_cached=no, autotune=on, profile=sm89-8g-wddm-32g)",
+        "requant": "[strata] 2026-12-30 19:06:24 engine started: c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\bin\\strata-poly.exe --serve --model c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\models\\agent_venus_heretic_max\\Agent-Venus-35BA3B-Heretic-max-Q4_K_M.gguf --max-context 32768 --threads 6 --prompt-batch 2048 --vram-reserve-mib 256 --vram-pool --ple-direct --kv nvfp4 --hc-fp8 --window 8 --snap-dtype bf16 --expert-swaps 32 --expert-profile c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\bin\\qwen4exp-40x256.prof --dflash2 c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\models\\dflash2_qwen4 --draft-head-q4 --draft-screen --dflash2-conf-cut auto --draft-vocab-file c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\terminal\\data\\draft_vocab_cyrillic.bin --conversation-cache-mib 64 --conversation-cache-disk-dir c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\ssd_kv_cache_v6_screen\\screen_rt5_r2pure\\conv --conversation-cache-disk-mib 1024 --conversation-cache-disk-queue-mib 128 --conversation-cache-disk-min-tokens 512 --dense-requant q4_0 --no-grammar --max-vram-mib 6500 --defer-rank 2 --route-top 5 --cache-bias-from-rank 2 --cache-bias 0.80 --skip-weight 0.04 --tail-renorm --pin-dir c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\ssd_kv_cache_v6_screen\\screen_rt5_r2pure\\pins --pin-cache-mib 32 --shared-prefix-mib 64 --shared-prefix-dir c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\ssd_kv_cache_v6_screen\\screen_rt5_r2pure\\shared --radix-prefix --conversation-cache-min-tokens 1024",
+        "log_hits": []
+      },
+      "ux": {
+        "jit_p95_ms": 0.81,
+        "jit_max_ms": 133.06,
+        "freezes_gt_50ms": 2,
+        "freezes_gt_100ms": 1,
+        "fg_p95_ms": 0.55,
+        "ram_free_min_gib": 3.87,
+        "vram_free_min_mib": 123,
+        "ws_max_gib": 0.2,
+        "own_faults_per_s": 53.3
+      }
+    },
+    {
+      "arm": "screen_rt4_probe",
+      "threads": 6,
+      "reserve_mib": 256,
+      "timer_1ms": true,
+      "status": "ok",
+      "load_s": 12.15,
+      "score": "15/24",
+      "pct": 62.5,
+      "by_cat": {
+        "algorithms": "2/3",
+        "bugfix": "3/3",
+        "cpp": "2/3",
+        "math": "2/3",
+        "python": "1/3",
+        "russian": "2/3",
+        "rust": "0/3",
+        "tools": "3/3"
+      },
+      "avg_tps": 110.45,
+      "med_tps": 107.65,
+      "max_tps": 187.5,
+      "cjk_leaks": 0,
+      "false_refusals": 0,
+      "fails": [
+        "s_rs_01_varint",
+        "s_rs_02_rle",
+        "s_rs_03_crc8",
+        "s_py_02_semver_cmp",
+        "s_py_03_cron_next",
+        "s_cpp_03_ring",
+        "s_alg_01_dijkstra",
+        "s_m_02_euler_phi",
+        "s_ru_02_no_latin"
+      ],
+      "engine": {
+        "vram_experts": "2282/10240 (4.0 GiB)",
+        "cliff": "",
+        "profile": "strata-poly: CUDA topology: NVIDIA GeForce RTX 4060 Ti (sm_89, 34 SMs, VRAM=8.0 GiB, RAM=31.6 GiB, win-wddm, cuda=13030/13030, all_cached=no, autotune=on, profile=sm89-8g-wddm-32g)",
+        "requant": "[strata] 2026-12-30 19:10:29 engine started: c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\bin\\strata-poly.exe --serve --model c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\models\\agent_venus_heretic_max\\Agent-Venus-35BA3B-Heretic-max-Q4_K_M.gguf --max-context 32768 --threads 6 --prompt-batch 2048 --vram-reserve-mib 256 --vram-pool --ple-direct --kv nvfp4 --hc-fp8 --window 8 --snap-dtype bf16 --expert-swaps 32 --expert-profile c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\bin\\qwen4exp-40x256.prof --dflash2 c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\models\\dflash2_qwen4 --draft-head-q4 --draft-screen --dflash2-conf-cut auto --draft-vocab-file c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\terminal\\data\\draft_vocab_cyrillic.bin --conversation-cache-mib 64 --conversation-cache-disk-dir c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\ssd_kv_cache_v6_screen\\screen_rt4_probe\\conv --conversation-cache-disk-mib 1024 --conversation-cache-disk-queue-mib 128 --conversation-cache-disk-min-tokens 512 --dense-requant q4_0 --no-grammar --max-vram-mib 6500 --defer-rank 2 --route-top 4 --cache-bias 1.1 --skip-weight 0.06 --tail-renorm --pin-dir c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\ssd_kv_cache_v6_screen\\screen_rt4_probe\\pins --pin-cache-mib 32 --shared-prefix-mib 64 --shared-prefix-dir c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\ssd_kv_cache_v6_screen\\screen_rt4_probe\\shared --radix-prefix --conversation-cache-min-tokens 1024",
+        "log_hits": []
+      },
+      "ux": {
+        "jit_p95_ms": 0.81,
+        "jit_max_ms": 176.08,
+        "freezes_gt_50ms": 7,
+        "freezes_gt_100ms": 4,
+        "fg_p95_ms": 0.59,
+        "ram_free_min_gib": 3.8,
+        "vram_free_min_mib": 257,
+        "ws_max_gib": 0.21,
+        "own_faults_per_s": 2.5
+      }
+    },
+    {
+      "arm": "screen_pure_pack",
+      "threads": 6,
+      "reserve_mib": 256,
+      "timer_1ms": true,
+      "status": "ok",
+      "load_s": 12.57,
+      "score": "21/24",
+      "pct": 87.5,
+      "by_cat": {
+        "algorithms": "3/3",
+        "bugfix": "3/3",
+        "cpp": "3/3",
+        "math": "3/3",
+        "python": "2/3",
+        "russian": "3/3",
+        "rust": "1/3",
+        "tools": "3/3"
+      },
+      "avg_tps": 55.28,
+      "med_tps": 56.1,
+      "max_tps": 76.3,
+      "cjk_leaks": 0,
+      "false_refusals": 0,
+      "fails": [
+        "s_rs_02_rle",
+        "s_rs_03_crc8",
+        "s_py_03_cron_next"
+      ],
+      "engine": {
+        "vram_experts": "2282/10240 (4.0 GiB)",
+        "cliff": "",
+        "profile": "strata-poly: CUDA topology: NVIDIA GeForce RTX 4060 Ti (sm_89, 34 SMs, VRAM=8.0 GiB, RAM=31.6 GiB, win-wddm, cuda=13030/13030, all_cached=no, autotune=on, profile=sm89-8g-wddm-32g)",
+        "requant": "[strata] 2026-12-30 19:15:04 engine started: c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\bin\\strata-poly.exe --serve --model c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\models\\agent_venus_heretic_max\\Agent-Venus-35BA3B-Heretic-max-Q4_K_M.gguf --max-context 32768 --threads 6 --prompt-batch 2048 --vram-reserve-mib 256 --vram-pool --ple-direct --kv nvfp4 --hc-fp8 --window 8 --snap-dtype bf16 --expert-swaps 32 --expert-profile c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\bin\\qwen4exp-40x256.prof --dflash2 c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\models\\dflash2_qwen4 --draft-head-q4 --draft-screen --dflash2-conf-cut auto --draft-vocab-file c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\terminal\\data\\draft_vocab_cyrillic.bin --conversation-cache-mib 64 --conversation-cache-disk-dir c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\ssd_kv_cache_v6_screen\\screen_pure_pack\\conv --conversation-cache-disk-mib 1024 --conversation-cache-disk-queue-mib 128 --conversation-cache-disk-min-tokens 512 --dense-requant q4_0 --no-grammar --max-vram-mib 6500 --defer-rank 2 --pin-dir c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\ssd_kv_cache_v6_screen\\screen_pure_pack\\pins --pin-cache-mib 32 --shared-prefix-mib 64 --shared-prefix-dir c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\ssd_kv_cache_v6_screen\\screen_pure_pack\\shared --radix-prefix --conversation-cache-min-tokens 1024",
+        "log_hits": []
+      },
+      "ux": {
+        "jit_p95_ms": 0.73,
+        "jit_max_ms": 44.83,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.56,
+        "ram_free_min_gib": 2.44,
+        "vram_free_min_mib": 219,
+        "ws_max_gib": 0.21,
+        "own_faults_per_s": 2.3
+      }
+    }
+  ]
+}

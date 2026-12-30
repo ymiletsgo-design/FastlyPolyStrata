@@ -1,0 +1,372 @@
+{
+  "results": [
+    {
+      "arm": "v5_pure",
+      "exe": "c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\bin_backup\\v5.0-baseline_strata-poly.exe",
+      "status": "ok",
+      "load_s": 15.09,
+      "gov_line": "fastly-v5 governor: mode=auto priority=BelowNormal ram_floor=3584 MiB threads=6",
+      "profile_line": "strata-poly: CUDA topology: NVIDIA GeForce RTX 4060 Ti (sm_89, 34 SMs, VRAM=8.0 GiB, RAM=31.6 GiB, win-wddm, cuda=13030/13030, all_cached=no, autotune=on, profile=baseline)",
+      "avg_tps": 37.17,
+      "med_tps": 37.35,
+      "max_tps": 45.8,
+      "prefill_tps": 692.6,
+      "prefill_ttft_s": 8.782,
+      "prompts": [
+        {
+          "id": "py_alg",
+          "tps": 28.2,
+          "ttft_s": 3.336
+        },
+        {
+          "id": "rs_sys",
+          "tps": 45.8,
+          "ttft_s": 2.372
+        },
+        {
+          "id": "ru_arch",
+          "tps": 31.6,
+          "ttft_s": 2.459
+        },
+        {
+          "id": "json_plan",
+          "tps": 43.1,
+          "ttft_s": 2.537
+        }
+      ],
+      "ux": {
+        "jit_p95_ms": 0.85,
+        "jit_max_ms": 96.22,
+        "freezes_gt_50ms": 1,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.56,
+        "ram_free_min_gib": 3.04,
+        "vram_free_min_mib": 142,
+        "ws_max_gib": 0.2,
+        "own_faults_per_s": 1.8
+      }
+    },
+    {
+      "arm": "v6_pure",
+      "exe": "c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\bin\\strata-poly.exe",
+      "status": "ok",
+      "load_s": 12.53,
+      "gov_line": "fastly-v5 governor: mode=auto priority=BelowNormal ram_floor=3584 MiB threads=6",
+      "profile_line": "strata-poly: CUDA topology: NVIDIA GeForce RTX 4060 Ti (sm_89, 34 SMs, VRAM=8.0 GiB, RAM=31.6 GiB, win-wddm, cuda=13030/13030, all_cached=no, autotune=on, profile=baseline)",
+      "avg_tps": 42.33,
+      "med_tps": 38.7,
+      "max_tps": 57.2,
+      "prefill_tps": 608.0,
+      "prefill_ttft_s": 10.003,
+      "prompts": [
+        {
+          "id": "py_alg",
+          "tps": 37.0,
+          "ttft_s": 2.549
+        },
+        {
+          "id": "rs_sys",
+          "tps": 57.2,
+          "ttft_s": 2.061
+        },
+        {
+          "id": "ru_arch",
+          "tps": 40.4,
+          "ttft_s": 1.953
+        },
+        {
+          "id": "json_plan",
+          "tps": 34.7,
+          "ttft_s": 2.978
+        }
+      ],
+      "ux": {
+        "jit_p95_ms": 1.42,
+        "jit_max_ms": 69.92,
+        "freezes_gt_50ms": 2,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.75,
+        "ram_free_min_gib": 2.78,
+        "vram_free_min_mib": 37,
+        "ws_max_gib": 0.21,
+        "own_faults_per_s": 1.9
+      }
+    },
+    {
+      "arm": "v5_fast",
+      "exe": "c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\bin_backup\\v5.0-baseline_strata-poly.exe",
+      "status": "ok",
+      "load_s": 12.61,
+      "gov_line": "fastly-v5 governor: mode=auto priority=BelowNormal ram_floor=3584 MiB threads=6",
+      "profile_line": "strata-poly: CUDA topology: NVIDIA GeForce RTX 4060 Ti (sm_89, 34 SMs, VRAM=8.0 GiB, RAM=31.6 GiB, win-wddm, cuda=13030/13030, all_cached=no, autotune=on, profile=baseline)",
+      "avg_tps": 74.3,
+      "med_tps": 63.25,
+      "max_tps": 109.6,
+      "prefill_tps": 611.3,
+      "prefill_ttft_s": 9.949,
+      "prompts": [
+        {
+          "id": "py_alg",
+          "tps": 61.1,
+          "ttft_s": 3.772
+        },
+        {
+          "id": "rs_sys",
+          "tps": 109.6,
+          "ttft_s": 2.275
+        },
+        {
+          "id": "ru_arch",
+          "tps": 63.7,
+          "ttft_s": 1.594
+        },
+        {
+          "id": "json_plan",
+          "tps": 62.8,
+          "ttft_s": 1.95
+        }
+      ],
+      "ux": {
+        "jit_p95_ms": 1.5,
+        "jit_max_ms": 59.73,
+        "freezes_gt_50ms": 1,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.89,
+        "ram_free_min_gib": 3.82,
+        "vram_free_min_mib": 340,
+        "ws_max_gib": 0.21,
+        "own_faults_per_s": 2.9
+      }
+    },
+    {
+      "arm": "v6_fast",
+      "exe": "c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\bin\\strata-poly.exe",
+      "status": "ok",
+      "load_s": 12.27,
+      "gov_line": "fastly-v5 governor: mode=auto priority=BelowNormal ram_floor=3584 MiB threads=6",
+      "profile_line": "strata-poly: CUDA topology: NVIDIA GeForce RTX 4060 Ti (sm_89, 34 SMs, VRAM=8.0 GiB, RAM=31.6 GiB, win-wddm, cuda=13030/13030, all_cached=no, autotune=on, profile=baseline)",
+      "avg_tps": 66.55,
+      "med_tps": 62.35,
+      "max_tps": 98.6,
+      "prefill_tps": 610.9,
+      "prefill_ttft_s": 9.956,
+      "prompts": [
+        {
+          "id": "py_alg",
+          "tps": 42.9,
+          "ttft_s": 5.416
+        },
+        {
+          "id": "rs_sys",
+          "tps": 62.7,
+          "ttft_s": 3.652
+        },
+        {
+          "id": "ru_arch",
+          "tps": 98.6,
+          "ttft_s": 2.4
+        },
+        {
+          "id": "json_plan",
+          "tps": 62.0,
+          "ttft_s": 2.908
+        }
+      ],
+      "ux": {
+        "jit_p95_ms": 4.26,
+        "jit_max_ms": 142.24,
+        "freezes_gt_50ms": 9,
+        "freezes_gt_100ms": 3,
+        "fg_p95_ms": 1.3,
+        "ram_free_min_gib": 2.59,
+        "vram_free_min_mib": 58,
+        "ws_max_gib": 0.21,
+        "own_faults_per_s": 2.5
+      }
+    },
+    {
+      "arm": "v6_fast_pb05",
+      "exe": "c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\bin\\strata-poly.exe",
+      "status": "ok",
+      "load_s": 12.05,
+      "gov_line": "fastly-v5 governor: mode=auto priority=BelowNormal ram_floor=3584 MiB threads=6",
+      "profile_line": "strata-poly: CUDA topology: NVIDIA GeForce RTX 4060 Ti (sm_89, 34 SMs, VRAM=8.0 GiB, RAM=31.6 GiB, win-wddm, cuda=13030/13030, all_cached=no, autotune=on, profile=baseline)",
+      "avg_tps": 54.55,
+      "med_tps": 51.1,
+      "max_tps": 67.1,
+      "prefill_tps": 672.9,
+      "prefill_ttft_s": 9.039,
+      "prompts": [
+        {
+          "id": "py_alg",
+          "tps": 52.1,
+          "ttft_s": 4.006
+        },
+        {
+          "id": "rs_sys",
+          "tps": 50.1,
+          "ttft_s": 2.546
+        },
+        {
+          "id": "ru_arch",
+          "tps": 48.9,
+          "ttft_s": 2.122
+        },
+        {
+          "id": "json_plan",
+          "tps": 67.1,
+          "ttft_s": 1.683
+        }
+      ],
+      "ux": {
+        "jit_p95_ms": 1.86,
+        "jit_max_ms": 42.36,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 1.2,
+        "ram_free_min_gib": 2.92,
+        "vram_free_min_mib": 326,
+        "ws_max_gib": 0.21,
+        "own_faults_per_s": 2.5
+      }
+    },
+    {
+      "arm": "v5_smart",
+      "exe": "c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\bin_backup\\v5.0-baseline_strata-poly.exe",
+      "status": "ok",
+      "load_s": 20.23,
+      "gov_line": "fastly-v5 governor: mode=auto priority=BelowNormal ram_floor=3584 MiB threads=6",
+      "profile_line": "strata-poly: CUDA topology: NVIDIA GeForce RTX 4060 Ti (sm_89, 34 SMs, VRAM=8.0 GiB, RAM=31.6 GiB, win-wddm, cuda=13030/13030, all_cached=no, autotune=on, profile=baseline)",
+      "avg_tps": 38.1,
+      "med_tps": 38.0,
+      "max_tps": 44.1,
+      "prefill_tps": 374.6,
+      "prefill_ttft_s": 16.234,
+      "prompts": [
+        {
+          "id": "py_alg",
+          "tps": 32.3,
+          "ttft_s": 4.486
+        },
+        {
+          "id": "rs_sys",
+          "tps": 37.5,
+          "ttft_s": 3.34
+        },
+        {
+          "id": "ru_arch",
+          "tps": 38.5,
+          "ttft_s": 2.888
+        },
+        {
+          "id": "json_plan",
+          "tps": 44.1,
+          "ttft_s": 2.576
+        }
+      ],
+      "ux": {
+        "jit_p95_ms": 1.22,
+        "jit_max_ms": 61.8,
+        "freezes_gt_50ms": 1,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.97,
+        "ram_free_min_gib": 3.33,
+        "vram_free_min_mib": 169,
+        "ws_max_gib": 0.21,
+        "own_faults_per_s": 1.7
+      }
+    },
+    {
+      "arm": "v6_smart",
+      "exe": "c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\bin\\strata-poly.exe",
+      "status": "ok",
+      "load_s": 16.71,
+      "gov_line": "fastly-v5 governor: mode=auto priority=BelowNormal ram_floor=3584 MiB threads=6",
+      "profile_line": "strata-poly: CUDA topology: NVIDIA GeForce RTX 4060 Ti (sm_89, 34 SMs, VRAM=8.0 GiB, RAM=31.6 GiB, win-wddm, cuda=13030/13030, all_cached=no, autotune=on, profile=baseline)",
+      "avg_tps": 47.92,
+      "med_tps": 46.0,
+      "max_tps": 56.7,
+      "prefill_tps": 370.2,
+      "prefill_ttft_s": 16.429,
+      "prompts": [
+        {
+          "id": "py_alg",
+          "tps": 45.2,
+          "ttft_s": 3.95
+        },
+        {
+          "id": "rs_sys",
+          "tps": 56.7,
+          "ttft_s": 2.813
+        },
+        {
+          "id": "ru_arch",
+          "tps": 43.0,
+          "ttft_s": 2.17
+        },
+        {
+          "id": "json_plan",
+          "tps": 46.8,
+          "ttft_s": 3.036
+        }
+      ],
+      "ux": {
+        "jit_p95_ms": 0.74,
+        "jit_max_ms": 14.72,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.52,
+        "ram_free_min_gib": 3.53,
+        "vram_free_min_mib": 408,
+        "ws_max_gib": 0.2,
+        "own_faults_per_s": 1.9
+      }
+    },
+    {
+      "arm": "v6_deep",
+      "exe": "c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\bin\\strata-poly.exe",
+      "status": "ok",
+      "load_s": 12.06,
+      "gov_line": "fastly-v5 governor: mode=auto priority=BelowNormal ram_floor=3584 MiB threads=6",
+      "profile_line": "strata-poly: CUDA topology: NVIDIA GeForce RTX 4060 Ti (sm_89, 34 SMs, VRAM=8.0 GiB, RAM=31.6 GiB, win-wddm, cuda=13030/13030, all_cached=no, autotune=on, profile=baseline)",
+      "avg_tps": 33.42,
+      "med_tps": 31.7,
+      "max_tps": 40.8,
+      "prefill_tps": 336.3,
+      "prefill_ttft_s": 18.084,
+      "prompts": [
+        {
+          "id": "py_alg",
+          "tps": 32.0,
+          "ttft_s": 2.994
+        },
+        {
+          "id": "rs_sys",
+          "tps": 40.8,
+          "ttft_s": 2.352
+        },
+        {
+          "id": "ru_arch",
+          "tps": 31.4,
+          "ttft_s": 2.493
+        },
+        {
+          "id": "json_plan",
+          "tps": 29.5,
+          "ttft_s": 2.94
+        }
+      ],
+      "ux": {
+        "jit_p95_ms": 0.95,
+        "jit_max_ms": 55.92,
+        "freezes_gt_50ms": 1,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.57,
+        "ram_free_min_gib": 2.77,
+        "vram_free_min_mib": 333,
+        "ws_max_gib": 0.2,
+        "own_faults_per_s": 1.5
+      }
+    }
+  ]
+}

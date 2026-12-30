@@ -1,0 +1,477 @@
+{
+  "results": [
+    {
+      "arm": "v5_base_fast_a",
+      "status": "ok",
+      "load_s": 12.57,
+      "avg_tps": 68.62,
+      "med_tps": 64.9,
+      "max_tps": 94.6,
+      "prefill_tps": 677.9,
+      "prefill_ttft_s": 8.972,
+      "prompts": [
+        {
+          "id": "py_alg",
+          "tps": 50.1,
+          "ttft_s": 4.583
+        },
+        {
+          "id": "rs_sys",
+          "tps": 94.6,
+          "ttft_s": 2.557
+        },
+        {
+          "id": "ru_arch",
+          "tps": 63.9,
+          "ttft_s": 1.842
+        },
+        {
+          "id": "json_plan",
+          "tps": 65.9,
+          "ttft_s": 1.991
+        }
+      ],
+      "ux": {
+        "jit_p95_ms": 2.3,
+        "jit_max_ms": 419.72,
+        "freezes_gt_50ms": 7,
+        "freezes_gt_100ms": 2,
+        "fg_p95_ms": 0.74,
+        "ram_free_min_gib": 3.82,
+        "vram_free_min_mib": 436,
+        "ws_max_gib": 0.21,
+        "own_faults_per_s": 2.7
+      }
+    },
+    {
+      "arm": "lean_fast",
+      "status": "ok",
+      "load_s": 12.07,
+      "avg_tps": 73.42,
+      "med_tps": 69.85,
+      "max_tps": 90.1,
+      "prefill_tps": 660.2,
+      "prefill_ttft_s": 9.213,
+      "prompts": [
+        {
+          "id": "py_alg",
+          "tps": 72.5,
+          "ttft_s": 5.943
+        },
+        {
+          "id": "rs_sys",
+          "tps": 90.1,
+          "ttft_s": 1.749
+        },
+        {
+          "id": "ru_arch",
+          "tps": 63.9,
+          "ttft_s": 1.498
+        },
+        {
+          "id": "json_plan",
+          "tps": 67.2,
+          "ttft_s": 1.788
+        }
+      ],
+      "ux": {
+        "jit_p95_ms": 1.42,
+        "jit_max_ms": 23.24,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.63,
+        "ram_free_min_gib": 3.95,
+        "vram_free_min_mib": 434,
+        "ws_max_gib": 0.21,
+        "own_faults_per_s": 3.1
+      }
+    },
+    {
+      "arm": "full_no_agg_fast",
+      "status": "ok",
+      "load_s": 12.08,
+      "avg_tps": 68.62,
+      "med_tps": 68.05,
+      "max_tps": 78.3,
+      "prefill_tps": 678.6,
+      "prefill_ttft_s": 8.962,
+      "prompts": [
+        {
+          "id": "py_alg",
+          "tps": 60.1,
+          "ttft_s": 5.795
+        },
+        {
+          "id": "rs_sys",
+          "tps": 78.3,
+          "ttft_s": 1.568
+        },
+        {
+          "id": "ru_arch",
+          "tps": 66.7,
+          "ttft_s": 1.572
+        },
+        {
+          "id": "json_plan",
+          "tps": 69.4,
+          "ttft_s": 2.179
+        }
+      ],
+      "ux": {
+        "jit_p95_ms": 0.81,
+        "jit_max_ms": 19.42,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.58,
+        "ram_free_min_gib": 3.62,
+        "vram_free_min_mib": 438,
+        "ws_max_gib": 0.21,
+        "own_faults_per_s": 2.9
+      }
+    },
+    {
+      "arm": "full_fast",
+      "status": "ok",
+      "load_s": 12.06,
+      "avg_tps": 70.72,
+      "med_tps": 69.75,
+      "max_tps": 76.4,
+      "prefill_tps": 708.9,
+      "prefill_ttft_s": 8.579,
+      "prompts": [
+        {
+          "id": "py_alg",
+          "tps": 67.1,
+          "ttft_s": 5.049
+        },
+        {
+          "id": "rs_sys",
+          "tps": 76.4,
+          "ttft_s": 1.398
+        },
+        {
+          "id": "ru_arch",
+          "tps": 72.4,
+          "ttft_s": 1.456
+        },
+        {
+          "id": "json_plan",
+          "tps": 67.0,
+          "ttft_s": 1.804
+        }
+      ],
+      "ux": {
+        "jit_p95_ms": 1.62,
+        "jit_max_ms": 16.64,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.56,
+        "ram_free_min_gib": 3.38,
+        "vram_free_min_mib": 470,
+        "ws_max_gib": 0.2,
+        "own_faults_per_s": 3.1
+      }
+    },
+    {
+      "arm": "full_fast_pb05",
+      "status": "ok",
+      "load_s": 12.04,
+      "avg_tps": 66.75,
+      "med_tps": 68.0,
+      "max_tps": 75.6,
+      "prefill_tps": 715.5,
+      "prefill_ttft_s": 8.5,
+      "prompts": [
+        {
+          "id": "py_alg",
+          "tps": 55.4,
+          "ttft_s": 4.541
+        },
+        {
+          "id": "rs_sys",
+          "tps": 75.6,
+          "ttft_s": 1.138
+        },
+        {
+          "id": "ru_arch",
+          "tps": 63.1,
+          "ttft_s": 1.202
+        },
+        {
+          "id": "json_plan",
+          "tps": 72.9,
+          "ttft_s": 1.145
+        }
+      ],
+      "ux": {
+        "jit_p95_ms": 0.82,
+        "jit_max_ms": 8.59,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.54,
+        "ram_free_min_gib": 2.98,
+        "vram_free_min_mib": 474,
+        "ws_max_gib": 0.2,
+        "own_faults_per_s": 3.1
+      }
+    },
+    {
+      "arm": "lean_fast_pb05",
+      "status": "ok",
+      "load_s": 12.05,
+      "avg_tps": 70.33,
+      "med_tps": 64.65,
+      "max_tps": 96.0,
+      "prefill_tps": 681.3,
+      "prefill_ttft_s": 8.927,
+      "prompts": [
+        {
+          "id": "py_alg",
+          "tps": 59.2,
+          "ttft_s": 4.586
+        },
+        {
+          "id": "rs_sys",
+          "tps": 96.0,
+          "ttft_s": 1.131
+        },
+        {
+          "id": "ru_arch",
+          "tps": 56.0,
+          "ttft_s": 1.084
+        },
+        {
+          "id": "json_plan",
+          "tps": 70.1,
+          "ttft_s": 1.155
+        }
+      ],
+      "ux": {
+        "jit_p95_ms": 1.02,
+        "jit_max_ms": 16.88,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.68,
+        "ram_free_min_gib": 3.97,
+        "vram_free_min_mib": 476,
+        "ws_max_gib": 0.2,
+        "own_faults_per_s": 4.3
+      }
+    },
+    {
+      "arm": "v5_base_fast_b",
+      "status": "ok",
+      "load_s": 12.04,
+      "avg_tps": 76.08,
+      "med_tps": 70.7,
+      "max_tps": 103.4,
+      "prefill_tps": 701.8,
+      "prefill_ttft_s": 8.666,
+      "prompts": [
+        {
+          "id": "py_alg",
+          "tps": 61.4,
+          "ttft_s": 4.708
+        },
+        {
+          "id": "rs_sys",
+          "tps": 103.4,
+          "ttft_s": 2.29
+        },
+        {
+          "id": "ru_arch",
+          "tps": 59.5,
+          "ttft_s": 1.607
+        },
+        {
+          "id": "json_plan",
+          "tps": 80.0,
+          "ttft_s": 2.001
+        }
+      ],
+      "ux": {
+        "jit_p95_ms": 1.01,
+        "jit_max_ms": 10.67,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.51,
+        "ram_free_min_gib": 3.88,
+        "vram_free_min_mib": 471,
+        "ws_max_gib": 0.21,
+        "own_faults_per_s": 3.1
+      }
+    },
+    {
+      "arm": "v5_base_pure",
+      "status": "ok",
+      "load_s": 12.03,
+      "avg_tps": 41.8,
+      "med_tps": 41.75,
+      "max_tps": 51.2,
+      "prefill_tps": 674.0,
+      "prefill_ttft_s": 9.024,
+      "prompts": [
+        {
+          "id": "py_alg",
+          "tps": 32.5,
+          "ttft_s": 2.456
+        },
+        {
+          "id": "rs_sys",
+          "tps": 51.2,
+          "ttft_s": 1.822
+        },
+        {
+          "id": "ru_arch",
+          "tps": 41.6,
+          "ttft_s": 2.423
+        },
+        {
+          "id": "json_plan",
+          "tps": 41.9,
+          "ttft_s": 2.245
+        }
+      ],
+      "ux": {
+        "jit_p95_ms": 0.64,
+        "jit_max_ms": 13.09,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.63,
+        "ram_free_min_gib": 3.17,
+        "vram_free_min_mib": 478,
+        "ws_max_gib": 0.21,
+        "own_faults_per_s": 2.1
+      }
+    },
+    {
+      "arm": "full_pure",
+      "status": "ok",
+      "load_s": 12.04,
+      "avg_tps": 50.23,
+      "med_tps": 47.1,
+      "max_tps": 64.2,
+      "prefill_tps": 690.9,
+      "prefill_ttft_s": 8.803,
+      "prompts": [
+        {
+          "id": "py_alg",
+          "tps": 42.5,
+          "ttft_s": 1.757
+        },
+        {
+          "id": "rs_sys",
+          "tps": 64.2,
+          "ttft_s": 1.952
+        },
+        {
+          "id": "ru_arch",
+          "tps": 46.6,
+          "ttft_s": 1.671
+        },
+        {
+          "id": "json_plan",
+          "tps": 47.6,
+          "ttft_s": 2.1
+        }
+      ],
+      "ux": {
+        "jit_p95_ms": 0.78,
+        "jit_max_ms": 28.01,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.58,
+        "ram_free_min_gib": 2.93,
+        "vram_free_min_mib": 419,
+        "ws_max_gib": 0.2,
+        "own_faults_per_s": 2.3
+      }
+    },
+    {
+      "arm": "v5_base_smart",
+      "status": "ok",
+      "load_s": 15.57,
+      "avg_tps": 55.9,
+      "med_tps": 53.65,
+      "max_tps": 65.4,
+      "prefill_tps": 471.8,
+      "prefill_ttft_s": 12.892,
+      "prompts": [
+        {
+          "id": "py_alg",
+          "tps": 50.9,
+          "ttft_s": 2.705
+        },
+        {
+          "id": "rs_sys",
+          "tps": 65.4,
+          "ttft_s": 2.328
+        },
+        {
+          "id": "ru_arch",
+          "tps": 51.8,
+          "ttft_s": 1.754
+        },
+        {
+          "id": "json_plan",
+          "tps": 55.5,
+          "ttft_s": 1.923
+        }
+      ],
+      "ux": {
+        "jit_p95_ms": 0.62,
+        "jit_max_ms": 19.91,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.42,
+        "ram_free_min_gib": 3.61,
+        "vram_free_min_mib": 259,
+        "ws_max_gib": 0.21,
+        "own_faults_per_s": 169.2
+      }
+    },
+    {
+      "arm": "full_smart",
+      "status": "ok",
+      "load_s": 15.05,
+      "avg_tps": 50.2,
+      "med_tps": 47.5,
+      "max_tps": 62.7,
+      "prefill_tps": 469.9,
+      "prefill_ttft_s": 12.942,
+      "prompts": [
+        {
+          "id": "py_alg",
+          "tps": 43.1,
+          "ttft_s": 4.473
+        },
+        {
+          "id": "rs_sys",
+          "tps": 62.7,
+          "ttft_s": 1.87
+        },
+        {
+          "id": "ru_arch",
+          "tps": 43.6,
+          "ttft_s": 1.893
+        },
+        {
+          "id": "json_plan",
+          "tps": 51.4,
+          "ttft_s": 2.167
+        }
+      ],
+      "ux": {
+        "jit_p95_ms": 0.74,
+        "jit_max_ms": 32.19,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.5,
+        "ram_free_min_gib": 3.46,
+        "vram_free_min_mib": 395,
+        "ws_max_gib": 0.21,
+        "own_faults_per_s": 181.0
+      }
+    }
+  ]
+}

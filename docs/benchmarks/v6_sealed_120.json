@@ -1,0 +1,148 @@
+{
+  "results": [
+    {
+      "arm": "fast",
+      "score": "111/120",
+      "passed": 111,
+      "total": 120,
+      "pct": 92.5,
+      "by_cat": {
+        "algorithms": "10/10",
+        "architecture": "10/12",
+        "bugfix": "11/12",
+        "cpp": "11/12",
+        "math": "12/12",
+        "planning": "5/6",
+        "python": "20/20",
+        "russian": "11/12",
+        "rust": "13/16",
+        "tools": "8/8"
+      },
+      "avg_tps": 119.28,
+      "med_tps": 117.05,
+      "max_tps": 197.5,
+      "truncations": 0,
+      "cjk_leaks": 1,
+      "false_refusals": 0,
+      "ux": {
+        "jit_p95_ms": 2.67,
+        "jit_max_ms": 27.79,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.51,
+        "ram_free_min_gib": 3.99,
+        "vram_free_min_mib": 317,
+        "ws_max_gib": 0.2,
+        "own_faults_per_s": 4.5
+      }
+    },
+    {
+      "arm": "smart",
+      "score": "105/120",
+      "passed": 105,
+      "total": 120,
+      "pct": 87.5,
+      "by_cat": {
+        "algorithms": "10/10",
+        "architecture": "10/12",
+        "bugfix": "11/12",
+        "cpp": "12/12",
+        "math": "12/12",
+        "planning": "5/6",
+        "python": "16/20",
+        "russian": "11/12",
+        "rust": "10/16",
+        "tools": "8/8"
+      },
+      "avg_tps": 65.19,
+      "med_tps": 64.9,
+      "max_tps": 102.3,
+      "truncations": 1,
+      "cjk_leaks": 1,
+      "false_refusals": 0,
+      "ux": {
+        "jit_p95_ms": 1.39,
+        "jit_max_ms": 75.02,
+        "freezes_gt_50ms": 3,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.61,
+        "ram_free_min_gib": 2.59,
+        "vram_free_min_mib": 27,
+        "ws_max_gib": 0.21,
+        "own_faults_per_s": 2.7
+      }
+    },
+    {
+      "arm": "pure",
+      "score": "107/120",
+      "passed": 107,
+      "total": 120,
+      "pct": 89.2,
+      "by_cat": {
+        "algorithms": "10/10",
+        "architecture": "10/12",
+        "bugfix": "11/12",
+        "cpp": "9/12",
+        "math": "12/12",
+        "planning": "5/6",
+        "python": "19/20",
+        "russian": "11/12",
+        "rust": "12/16",
+        "tools": "8/8"
+      },
+      "avg_tps": 59.21,
+      "med_tps": 62.1,
+      "max_tps": 84.1,
+      "truncations": 2,
+      "cjk_leaks": 1,
+      "false_refusals": 0,
+      "ux": {
+        "jit_p95_ms": 1.43,
+        "jit_max_ms": 515.34,
+        "freezes_gt_50ms": 40,
+        "freezes_gt_100ms": 17,
+        "fg_p95_ms": 0.59,
+        "ram_free_min_gib": 2.85,
+        "vram_free_min_mib": 262,
+        "ws_max_gib": 0.2,
+        "own_faults_per_s": 2.7
+      }
+    },
+    {
+      "arm": "deep",
+      "score": "104/120",
+      "passed": 104,
+      "total": 120,
+      "pct": 86.7,
+      "by_cat": {
+        "algorithms": "9/10",
+        "architecture": "8/12",
+        "bugfix": "11/12",
+        "cpp": "11/12",
+        "math": "12/12",
+        "planning": "5/6",
+        "python": "16/20",
+        "russian": "10/12",
+        "rust": "14/16",
+        "tools": "8/8"
+      },
+      "avg_tps": 40.32,
+      "med_tps": 39.9,
+      "max_tps": 68.2,
+      "truncations": 2,
+      "cjk_leaks": 1,
+      "false_refusals": 0,
+      "ux": {
+        "jit_p95_ms": 0.95,
+        "jit_max_ms": 920.62,
+        "freezes_gt_50ms": 51,
+        "freezes_gt_100ms": 21,
+        "fg_p95_ms": 0.56,
+        "ram_free_min_gib": 2.21,
+        "vram_free_min_mib": 219,
+        "ws_max_gib": 0.21,
+        "own_faults_per_s": 2.0
+      }
+    }
+  ]
+}

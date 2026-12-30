@@ -1,0 +1,681 @@
+{
+  "bin": "c:\\Users\\Yrik2\\Downloads\\YMI\\Fastlylocalai\\scratch\\fastly_polystrata_v5\\bin\\strata-poly.exe",
+  "results": [
+    {
+      "arm": "v5_base_pure",
+      "status": "ok",
+      "load_s": 12.07,
+      "avg_tps": 39.12,
+      "med_tps": 37.85,
+      "max_tps": 49.1,
+      "prefill_pt": 6082,
+      "prefill_ttft_s": 9.229,
+      "prefill_tps": 659.0,
+      "prompts": [
+        {
+          "id": "py_alg",
+          "tps": 31.7,
+          "ttft_s": 3.815,
+          "ct": 512,
+          "match_ref": true
+        },
+        {
+          "id": "rs_sys",
+          "tps": 49.1,
+          "ttft_s": 2.375,
+          "ct": 512,
+          "match_ref": true
+        },
+        {
+          "id": "ru_arch",
+          "tps": 34.9,
+          "ttft_s": 2.08,
+          "ct": 512,
+          "match_ref": true
+        },
+        {
+          "id": "json_plan",
+          "tps": 40.8,
+          "ttft_s": 2.585,
+          "ct": 512,
+          "match_ref": true
+        }
+      ],
+      "ux": {
+        "jit_p95_ms": 0.61,
+        "jit_max_ms": 11.19,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.54,
+        "ram_free_min_gib": 2.76,
+        "vram_free_min_mib": 201,
+        "ws_max_gib": 0.21,
+        "own_faults_per_s": 1.9
+      }
+    },
+    {
+      "arm": "sm89_16g_pure",
+      "status": "ok",
+      "load_s": 10.67,
+      "avg_tps": 40.83,
+      "med_tps": 43.35,
+      "max_tps": 45.8,
+      "prefill_pt": 6082,
+      "prefill_ttft_s": 11.38,
+      "prefill_tps": 534.4,
+      "prompts": [
+        {
+          "id": "py_alg",
+          "tps": 30.8,
+          "ttft_s": 2.617,
+          "ct": 512,
+          "match_ref": true
+        },
+        {
+          "id": "rs_sys",
+          "tps": 45.8,
+          "ttft_s": 2.126,
+          "ct": 512,
+          "match_ref": true
+        },
+        {
+          "id": "ru_arch",
+          "tps": 43.5,
+          "ttft_s": 1.95,
+          "ct": 512,
+          "match_ref": false
+        },
+        {
+          "id": "json_plan",
+          "tps": 43.2,
+          "ttft_s": 2.348,
+          "ct": 512,
+          "match_ref": true
+        }
+      ],
+      "ux": {
+        "jit_p95_ms": 0.59,
+        "jit_max_ms": 13.15,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.5,
+        "ram_free_min_gib": 2.83,
+        "vram_free_min_mib": 575,
+        "ws_max_gib": 0.2,
+        "own_faults_per_s": 1.9
+      }
+    },
+    {
+      "arm": "sm120_extra_pure",
+      "status": "ok",
+      "load_s": 12.02,
+      "avg_tps": 39.27,
+      "med_tps": 39.3,
+      "max_tps": 46.0,
+      "prefill_pt": 6082,
+      "prefill_ttft_s": 13.626,
+      "prefill_tps": 446.4,
+      "prompts": [
+        {
+          "id": "py_alg",
+          "tps": 32.5,
+          "ttft_s": 2.587,
+          "ct": 512,
+          "match_ref": true
+        },
+        {
+          "id": "rs_sys",
+          "tps": 46.0,
+          "ttft_s": 2.179,
+          "ct": 512,
+          "match_ref": false
+        },
+        {
+          "id": "ru_arch",
+          "tps": 35.8,
+          "ttft_s": 2.364,
+          "ct": 512,
+          "match_ref": false
+        },
+        {
+          "id": "json_plan",
+          "tps": 42.8,
+          "ttft_s": 2.533,
+          "ct": 512,
+          "match_ref": false
+        }
+      ],
+      "ux": {
+        "jit_p95_ms": 0.57,
+        "jit_max_ms": 9.34,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.49,
+        "ram_free_min_gib": 2.49,
+        "vram_free_min_mib": 419,
+        "ws_max_gib": 0.21,
+        "own_faults_per_s": 1.9
+      }
+    },
+    {
+      "arm": "sm120_bulkpin_pure",
+      "status": "ok",
+      "load_s": 13.31,
+      "avg_tps": 40.17,
+      "med_tps": 39.0,
+      "max_tps": 52.2,
+      "prefill_pt": 6082,
+      "prefill_ttft_s": 12.64,
+      "prefill_tps": 481.2,
+      "prompts": [
+        {
+          "id": "py_alg",
+          "tps": 30.5,
+          "ttft_s": 5.952,
+          "ct": 512,
+          "match_ref": true
+        },
+        {
+          "id": "rs_sys",
+          "tps": 52.2,
+          "ttft_s": 2.701,
+          "ct": 512,
+          "match_ref": true
+        },
+        {
+          "id": "ru_arch",
+          "tps": 38.2,
+          "ttft_s": 2.71,
+          "ct": 512,
+          "match_ref": false
+        },
+        {
+          "id": "json_plan",
+          "tps": 39.8,
+          "ttft_s": 3.268,
+          "ct": 512,
+          "match_ref": true
+        }
+      ],
+      "ux": {
+        "jit_p95_ms": 0.56,
+        "jit_max_ms": 8.06,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.49,
+        "ram_free_min_gib": 1.74,
+        "vram_free_min_mib": 421,
+        "ws_max_gib": 0.21,
+        "own_faults_per_s": 1.7
+      }
+    },
+    {
+      "arm": "sm89_df2_qsa_pure",
+      "status": "ok",
+      "load_s": 10.56,
+      "avg_tps": 42.95,
+      "med_tps": 43.95,
+      "max_tps": 47.1,
+      "prefill_pt": 6082,
+      "prefill_ttft_s": 11.712,
+      "prefill_tps": 519.3,
+      "prompts": [
+        {
+          "id": "py_alg",
+          "tps": 36.8,
+          "ttft_s": 2.608,
+          "ct": 512,
+          "match_ref": true
+        },
+        {
+          "id": "rs_sys",
+          "tps": 47.1,
+          "ttft_s": 2.125,
+          "ct": 512,
+          "match_ref": false
+        },
+        {
+          "id": "ru_arch",
+          "tps": 42.8,
+          "ttft_s": 1.939,
+          "ct": 512,
+          "match_ref": true
+        },
+        {
+          "id": "json_plan",
+          "tps": 45.1,
+          "ttft_s": 2.429,
+          "ct": 512,
+          "match_ref": false
+        }
+      ],
+      "ux": {
+        "jit_p95_ms": 0.57,
+        "jit_max_ms": 9.57,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.46,
+        "ram_free_min_gib": 2.77,
+        "vram_free_min_mib": 613,
+        "ws_max_gib": 0.2,
+        "own_faults_per_s": 140.3
+      }
+    },
+    {
+      "arm": "v5_base_fast",
+      "status": "ok",
+      "load_s": 11.12,
+      "avg_tps": 75.9,
+      "med_tps": 70.0,
+      "max_tps": 104.5,
+      "prefill_pt": 6082,
+      "prefill_ttft_s": 9.344,
+      "prefill_tps": 650.9,
+      "prompts": [
+        {
+          "id": "py_alg",
+          "tps": 59.1,
+          "ttft_s": 4.521,
+          "ct": 512,
+          "match_ref": null
+        },
+        {
+          "id": "rs_sys",
+          "tps": 104.5,
+          "ttft_s": 2.676,
+          "ct": 512,
+          "match_ref": null
+        },
+        {
+          "id": "ru_arch",
+          "tps": 60.8,
+          "ttft_s": 1.825,
+          "ct": 512,
+          "match_ref": null
+        },
+        {
+          "id": "json_plan",
+          "tps": 79.2,
+          "ttft_s": 2.111,
+          "ct": 512,
+          "match_ref": null
+        }
+      ],
+      "ux": {
+        "jit_p95_ms": 0.69,
+        "jit_max_ms": 11.14,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.59,
+        "ram_free_min_gib": 3.83,
+        "vram_free_min_mib": 423,
+        "ws_max_gib": 0.21,
+        "own_faults_per_s": 2.9
+      }
+    },
+    {
+      "arm": "sm89_16g_fast",
+      "status": "ok",
+      "load_s": 10.81,
+      "avg_tps": 62.85,
+      "med_tps": 58.75,
+      "max_tps": 83.3,
+      "prefill_pt": 6082,
+      "prefill_ttft_s": 12.826,
+      "prefill_tps": 474.2,
+      "prompts": [
+        {
+          "id": "py_alg",
+          "tps": 60.5,
+          "ttft_s": 6.179,
+          "ct": 512,
+          "match_ref": null
+        },
+        {
+          "id": "rs_sys",
+          "tps": 83.3,
+          "ttft_s": 2.077,
+          "ct": 512,
+          "match_ref": null
+        },
+        {
+          "id": "ru_arch",
+          "tps": 50.6,
+          "ttft_s": 1.915,
+          "ct": 512,
+          "match_ref": null
+        },
+        {
+          "id": "json_plan",
+          "tps": 57.0,
+          "ttft_s": 2.897,
+          "ct": 512,
+          "match_ref": null
+        }
+      ],
+      "ux": {
+        "jit_p95_ms": 0.79,
+        "jit_max_ms": 46.06,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.67,
+        "ram_free_min_gib": 2.65,
+        "vram_free_min_mib": 470,
+        "ws_max_gib": 0.21,
+        "own_faults_per_s": 2.5
+      }
+    },
+    {
+      "arm": "sm120_extra_fast",
+      "status": "ok",
+      "load_s": 12.03,
+      "avg_tps": 73.47,
+      "med_tps": 69.55,
+      "max_tps": 90.3,
+      "prefill_pt": 6082,
+      "prefill_ttft_s": 15.245,
+      "prefill_tps": 399.0,
+      "prompts": [
+        {
+          "id": "py_alg",
+          "tps": 64.5,
+          "ttft_s": 3.732,
+          "ct": 512,
+          "match_ref": null
+        },
+        {
+          "id": "rs_sys",
+          "tps": 90.3,
+          "ttft_s": 1.869,
+          "ct": 512,
+          "match_ref": null
+        },
+        {
+          "id": "ru_arch",
+          "tps": 67.0,
+          "ttft_s": 2.321,
+          "ct": 512,
+          "match_ref": null
+        },
+        {
+          "id": "json_plan",
+          "tps": 72.1,
+          "ttft_s": 2.594,
+          "ct": 512,
+          "match_ref": null
+        }
+      ],
+      "ux": {
+        "jit_p95_ms": 0.73,
+        "jit_max_ms": 42.61,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.53,
+        "ram_free_min_gib": 4.02,
+        "vram_free_min_mib": 588,
+        "ws_max_gib": 0.21,
+        "own_faults_per_s": 2.8
+      }
+    },
+    {
+      "arm": "sm120_fast_cons025",
+      "status": "ok",
+      "load_s": 12.15,
+      "avg_tps": 68.25,
+      "med_tps": 68.6,
+      "max_tps": 77.2,
+      "prefill_pt": 6082,
+      "prefill_ttft_s": 14.425,
+      "prefill_tps": 421.6,
+      "prompts": [
+        {
+          "id": "py_alg",
+          "tps": 68.1,
+          "ttft_s": 4.89,
+          "ct": 512,
+          "match_ref": null
+        },
+        {
+          "id": "rs_sys",
+          "tps": 77.2,
+          "ttft_s": 2.017,
+          "ct": 512,
+          "match_ref": null
+        },
+        {
+          "id": "ru_arch",
+          "tps": 58.6,
+          "ttft_s": 2.418,
+          "ct": 512,
+          "match_ref": null
+        },
+        {
+          "id": "json_plan",
+          "tps": 69.1,
+          "ttft_s": 2.851,
+          "ct": 512,
+          "match_ref": null
+        }
+      ],
+      "ux": {
+        "jit_p95_ms": 0.66,
+        "jit_max_ms": 11.78,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.45,
+        "ram_free_min_gib": 3.9,
+        "vram_free_min_mib": 537,
+        "ws_max_gib": 0.21,
+        "own_faults_per_s": 2.6
+      }
+    },
+    {
+      "arm": "sm120_fast_prefill05",
+      "status": "ok",
+      "load_s": 12.34,
+      "avg_tps": 72.72,
+      "med_tps": 67.3,
+      "max_tps": 91.6,
+      "prefill_pt": 6082,
+      "prefill_ttft_s": 14.633,
+      "prefill_tps": 415.6,
+      "prompts": [
+        {
+          "id": "py_alg",
+          "tps": 67.1,
+          "ttft_s": 2.482,
+          "ct": 512,
+          "match_ref": null
+        },
+        {
+          "id": "rs_sys",
+          "tps": 91.6,
+          "ttft_s": 1.631,
+          "ct": 512,
+          "match_ref": null
+        },
+        {
+          "id": "ru_arch",
+          "tps": 64.7,
+          "ttft_s": 1.767,
+          "ct": 512,
+          "match_ref": null
+        },
+        {
+          "id": "json_plan",
+          "tps": 67.5,
+          "ttft_s": 1.412,
+          "ct": 512,
+          "match_ref": null
+        }
+      ],
+      "ux": {
+        "jit_p95_ms": 0.76,
+        "jit_max_ms": 9.71,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.59,
+        "ram_free_min_gib": 4.0,
+        "vram_free_min_mib": 417,
+        "ws_max_gib": 0.2,
+        "own_faults_per_s": 2.8
+      }
+    },
+    {
+      "arm": "v5_base_smart",
+      "status": "ok",
+      "load_s": 18.08,
+      "avg_tps": 47.38,
+      "med_tps": 45.3,
+      "max_tps": 56.0,
+      "prefill_pt": 6082,
+      "prefill_ttft_s": 18.202,
+      "prefill_tps": 334.1,
+      "prompts": [
+        {
+          "id": "py_alg",
+          "tps": 42.9,
+          "ttft_s": 4.332,
+          "ct": 512,
+          "match_ref": null
+        },
+        {
+          "id": "rs_sys",
+          "tps": 56.0,
+          "ttft_s": 2.801,
+          "ct": 512,
+          "match_ref": null
+        },
+        {
+          "id": "ru_arch",
+          "tps": 43.8,
+          "ttft_s": 2.434,
+          "ct": 512,
+          "match_ref": null
+        },
+        {
+          "id": "json_plan",
+          "tps": 46.8,
+          "ttft_s": 3.098,
+          "ct": 512,
+          "match_ref": null
+        }
+      ],
+      "ux": {
+        "jit_p95_ms": 0.71,
+        "jit_max_ms": 44.5,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.52,
+        "ram_free_min_gib": 3.22,
+        "vram_free_min_mib": 324,
+        "ws_max_gib": 0.2,
+        "own_faults_per_s": 1.9
+      }
+    },
+    {
+      "arm": "sm89_16g_smart",
+      "status": "ok",
+      "load_s": 15.54,
+      "avg_tps": 43.9,
+      "med_tps": 42.7,
+      "max_tps": 52.2,
+      "prefill_pt": 6082,
+      "prefill_ttft_s": 18.021,
+      "prefill_tps": 337.5,
+      "prompts": [
+        {
+          "id": "py_alg",
+          "tps": 38.0,
+          "ttft_s": 5.013,
+          "ct": 512,
+          "match_ref": null
+        },
+        {
+          "id": "rs_sys",
+          "tps": 52.2,
+          "ttft_s": 3.178,
+          "ct": 512,
+          "match_ref": null
+        },
+        {
+          "id": "ru_arch",
+          "tps": 39.7,
+          "ttft_s": 2.375,
+          "ct": 512,
+          "match_ref": null
+        },
+        {
+          "id": "json_plan",
+          "tps": 45.7,
+          "ttft_s": 2.806,
+          "ct": 512,
+          "match_ref": null
+        }
+      ],
+      "ux": {
+        "jit_p95_ms": 0.65,
+        "jit_max_ms": 31.89,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.58,
+        "ram_free_min_gib": 3.47,
+        "vram_free_min_mib": 373,
+        "ws_max_gib": 0.2,
+        "own_faults_per_s": 126.3
+      }
+    },
+    {
+      "arm": "sm120_extra_smart",
+      "status": "ok",
+      "load_s": 16.41,
+      "avg_tps": 45.62,
+      "med_tps": 43.3,
+      "max_tps": 58.3,
+      "prefill_pt": 6082,
+      "prefill_ttft_s": 20.056,
+      "prefill_tps": 303.3,
+      "prompts": [
+        {
+          "id": "py_alg",
+          "tps": 37.6,
+          "ttft_s": 3.829,
+          "ct": 512,
+          "match_ref": null
+        },
+        {
+          "id": "rs_sys",
+          "tps": 58.3,
+          "ttft_s": 2.378,
+          "ct": 512,
+          "match_ref": null
+        },
+        {
+          "id": "ru_arch",
+          "tps": 44.0,
+          "ttft_s": 2.649,
+          "ct": 512,
+          "match_ref": null
+        },
+        {
+          "id": "json_plan",
+          "tps": 42.6,
+          "ttft_s": 3.267,
+          "ct": 512,
+          "match_ref": null
+        }
+      ],
+      "ux": {
+        "jit_p95_ms": 0.68,
+        "jit_max_ms": 37.39,
+        "freezes_gt_50ms": 0,
+        "freezes_gt_100ms": 0,
+        "fg_p95_ms": 0.51,
+        "ram_free_min_gib": 3.29,
+        "vram_free_min_mib": 377,
+        "ws_max_gib": 0.21,
+        "own_faults_per_s": 1.9
+      }
+    }
+  ]
+}

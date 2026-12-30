@@ -11778,11 +11778,11 @@ static void apply_fastly_governor(CacheFlags& cache, Options& o) {
     if (!is_max) {
         SetPriorityClass(GetCurrentProcess(), BELOW_NORMAL_PRIORITY_CLASS);
     }
-    std::fprintf(stderr, "fastly-v5 governor: mode=%s priority=%s ram_floor=%lld MiB threads=%d\n",
+    std::fprintf(stderr, "fastly-v6 governor: mode=%s priority=%s ram_floor=%lld MiB threads=%d\n",
                  mode.c_str(), is_max ? "Normal" : "BelowNormal",
                  static_cast<long long>(cache.min_free_mib), o.threads);
 #else
-    std::fprintf(stderr, "fastly-v5 governor: mode=%s ram_floor=%lld MiB threads=%d\n",
+    std::fprintf(stderr, "fastly-v6 governor: mode=%s ram_floor=%lld MiB threads=%d\n",
                  mode.c_str(), static_cast<long long>(cache.min_free_mib), o.threads);
 #endif
 }

@@ -226,6 +226,26 @@ inline bool is_cuda_sm89_16g_wddm_early(const CudaHwTopo& t, bool split, bool pa
     return is_cuda_sm89_16g_wddm_hw(t) && !split && partial_cache_expected;
 }
 
+/// Verified Windows 11 8 GiB WDDM Ada Lovelace hardware predicate (sm_89, 7..10 GiB VRAM, >= 28 GiB host RAM).
+/// Benchmarked on RTX 4060 Ti 8 GB (34 SMs, 31.6 GiB DDR5, Agent-Venus-35BA3B-Heretic-max Q4_K_M).
+inline bool is_cuda_sm89_8g_wddm_hw(const CudaHwTopo& t) noexcept {
+    return t.is_windows && t.is_wddm &&
+           t.sm_major == 8 && t.sm_minor == 9 &&
+           t.total_vram_bytes >= (uint64_t(7) << 30) &&
+           t.total_vram_bytes <= (uint64_t(10) << 30) &&
+           t.host_ram_bytes >= (uint64_t(28) << 30);
+}
+
+/// Verified Windows 11 8 GiB WDDM Ada Lovelace partial-cache tier (!all_cached, non-split).
+inline bool is_cuda_sm89_8g_wddm_tier(const CudaHwTopo& t, const CudaTierContext& ctx) noexcept {
+    return is_cuda_sm89_8g_wddm_hw(t) && !ctx.all_cached && !ctx.split;
+}
+
+/// Early pre-allocation predicate for verified Windows 11 8 GiB WDDM Ada Lovelace partial-cache tier.
+inline bool is_cuda_sm89_8g_wddm_early(const CudaHwTopo& t, bool split, bool partial_cache_expected) noexcept {
+    return is_cuda_sm89_8g_wddm_hw(t) && !split && partial_cache_expected;
+}
+
 /// Early pre-allocation predicate for verified Linux 96 GiB Blackwell hardware (non-split, partial_cache_expected == false).
 /// Only early-load fields needed before `fill_expert_cache()` / `alloc()` finalize (`vmm_big_pool`, `mtp_bf16_to_q8`,
 /// `cuda_kv_cow`, `gr_norm_q8_fused`, `align_cache_every`, and `default_prompt_batch`) are enabled here so partial-cache
@@ -1071,6 +1091,45 @@ inline CudaTierDefaults cuda_tier_defaults(const CudaHwTopo& topo, const CudaTie
         return d;
     }
 
+    if (is_cuda_sm89_8g_wddm_tier(topo, ctx)) {
+        // FastlyPolyStrata V6 measured profile for RTX 4060 Ti 8 GB + 32 GiB RAM (win-wddm):
+        // - Keeps read_ahead=-1, mirror=-1, bulk_pin_mirror=false (READ_AHEAD=0 cut prefill -29.4%; bulk_pin dropped RAM to 1.74 GiB).
+        // - Keeps vmm_big_pool/vmm_inplace_resize/demote_reclaim/stage_lend_decode/bell_prearm strictly OFF (caused 6-20 freezes >50ms).
+        // - Enables ONLY verified zero-freeze decode & prefill winners (+20.2% pure decode, +3-4% prefill, 0 freezes).
+        d.win_read_cached_normal = true;
+        d.ple_global_prefetch = ctx.ple_direct;
+        d.ple_win_stride = ctx.ple_direct ? -1 : 0;
+        d.fast_topp = true;
+        d.cuda_canon_wkey = true;
+        d.gpu_topk = true;
+        d.cuda_draft_graph = true;
+        d.draft_graph = true;
+        d.cuda_draft_rows_graph = true;
+        d.cuda_indirect_graph = true;
+        d.wide_fast_n32 = true;
+        d.cuda_bf16_wide_gemv = true;
+        d.cuda_gr_planes_mma = true;
+        d.q8p_wide_tc = true;
+        d.cuda_gr_prefill_opt = true;
+        d.gr_norm_q8_fused = true;
+        d.gr_q8_down_inject_pair = true;
+        d.qsa_gather_epoch_reuse = true;
+        d.dense_tc_skip_output_note = true;
+        d.dense_q8_requant = true;
+        d.hc_fp8_gr_opt = ctx.hc_fp8;
+        d.hc_fp8_up_tc = ctx.hc_fp8;
+        d.cuda_qsa_topk_v2 = true;
+        d.cuda_qsa_shared_pfx = true;
+        d.cuda_moe_agg = true;
+        d.cuda_moe_kquant_tc = true;
+        d.cuda_agg_ring_stage = 3;
+        d.cuda_agg_ring_stage_cap_mib = 192;
+        d.cuda_agg_win_outer = 18432;
+        d.cuda_agg_embed_bcast = true;
+        d.cuda_agg_defer_save = true;
+        return d;
+    }
+
     return d;
 }
 
@@ -1247,11 +1306,20 @@ inline CudaTierDefaults cuda_tier_defaults_early(const CudaHwTopo& topo, bool sp
         return d;
     }
 
+    if (is_cuda_sm89_8g_wddm_early(topo, split, partial_cache_expected)) {
+        d.ple_global_prefetch = true;  // Call sites still gate on ple_direct_.
+        d.dense_tc_skip_output_note = true;
+        d.gr_norm_q8_fused = true;
+        d.hc_fp8_gr_opt = true;        // Call site still gates on hc_fp8_active().
+        return d;
+    }
+
     return d;
 }
 
 /// Human-readable tier profile label: "off", "sm120-8g-wddm-16g", "sm120-8g-wddm-32g", "sm120-96g-linux",
-/// "sm121-gb10-128g-uma", "sm89-24g-linux-resident", "sm89-24g-linux-partial", "sm89-16g-wddm-32g", or "baseline".
+/// "sm121-gb10-128g-uma", "sm89-24g-linux-resident", "sm89-24g-linux-partial", "sm89-16g-wddm-32g",
+/// "sm89-8g-wddm-32g", or "baseline".
 inline const char* cuda_tier_profile_name(const CudaHwTopo& topo, const CudaTierContext& ctx,
                                           bool autotune, bool low_ram_opt_in = false) noexcept {
     if (!autotune) return "off";
@@ -1262,6 +1330,7 @@ inline const char* cuda_tier_profile_name(const CudaHwTopo& topo, const CudaTier
     if (is_cuda_sm89_24g_linux_resident_tier(topo, ctx)) return "sm89-24g-linux-resident";
     if (is_cuda_sm89_24g_linux_partial_tier(topo, ctx)) return "sm89-24g-linux-partial";
     if (is_cuda_sm89_16g_wddm_tier(topo, ctx)) return "sm89-16g-wddm-32g";
+    if (is_cuda_sm89_8g_wddm_tier(topo, ctx)) return "sm89-8g-wddm-32g";
     return "baseline";
 }
 
