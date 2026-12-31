@@ -10321,8 +10321,16 @@ class StrataEngine:
             return {"status": "not_loaded"}
         if not int((self.info or {}).get("hot_controls") or 0):
             return {"status": "unsupported"}
-        b = max(0.0, min(16.0, float(bias)))
-        cmd = f"SET_BIAS {b:.6g}" if from_rank is None else f"SET_BIAS {b:.6g} {int(from_rank)}"
+        if isinstance(bias, bool):
+            raise ValueError("cache_bias must be a finite number in [0, 16]")
+        b_raw = float(bias)
+        if not math.isfinite(b_raw) or b_raw < 0.0 or b_raw > 16.0:
+            raise ValueError("cache_bias must be a finite number in [0, 16]")
+        if from_rank is not None:
+            if isinstance(from_rank, bool) or not isinstance(from_rank, int) or from_rank < 0:
+                raise ValueError("cache_bias_from_rank must be a non-negative integer")
+        b = b_raw
+        cmd = f"SET_BIAS {b:.6g}" if from_rank is None else f"SET_BIAS {b:.6g} {from_rank}"
         with self._exclusive_control():
             reply = self._send_hot_cmd(cmd, "OK bias=")
         info = dict(self.info or {})
@@ -10340,7 +10348,12 @@ class StrataEngine:
             return {"status": "not_loaded"}
         if not int((self.info or {}).get("hot_controls") or 0):
             return {"status": "unsupported"}
-        t = int(loop_passes)
+        if isinstance(loop_passes, bool) or not isinstance(loop_passes, int):
+            raise ValueError("loop_passes must be an integer")
+        cap = int((self.info or {}).get("loop_cap_passes") or 1)
+        if loop_passes < 1 or loop_passes > cap:
+            raise ValueError(f"loop_passes must be in [1, {cap}]")
+        t = loop_passes
         with self._exclusive_control():
             reply = self._send_hot_cmd(f"SET_LOOP {t}", "OK loop=")
         info = dict(self.info or {})

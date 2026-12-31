@@ -251,7 +251,8 @@ if ($ReasoningEffort -ne "default") {
     $Cfg["reasoning_effort"] = $ReasoningEffort
 }
 $CfgPath = Join-Path $Root "scratch\fastly_v6_active_config.json"
-$Cfg | ConvertTo-Json -Depth 6 | Set-Content -Path $CfgPath -Encoding UTF8
+$CfgJson = $Cfg | ConvertTo-Json -Depth 6
+[System.IO.File]::WriteAllText($CfgPath, $CfgJson, (New-Object System.Text.UTF8Encoding($false)))
 
 if ($PrintConfigOnly) {
     Write-Host "[FastlyLocalAI v6] Wrote config ($Profile): $CfgPath" -ForegroundColor Green

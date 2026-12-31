@@ -1340,13 +1340,28 @@ def make_handler(svc: Service):
                     eng = getattr(svc, "engine", None)
                     if eng is None or not eng.alive():
                         return self._json(503, {"error": {"type": "server_error", "message": "engine not loaded"}})
+                    lp_raw = req.get("loop_passes")
+                    bias_raw = req.get("cache_bias")
+                    rk_raw = req.get("cache_bias_from_rank")
+                    if lp_raw is not None and (isinstance(lp_raw, bool) or not isinstance(lp_raw, int)):
+                        raise ValueError("loop_passes must be an integer")
+                    if bias_raw is not None:
+                        if isinstance(bias_raw, bool) or not isinstance(bias_raw, (int, float)):
+                            raise ValueError("cache_bias must be a finite number in [0, 16]")
+                        if not _srv().math.isfinite(float(bias_raw)) or not (0.0 <= float(bias_raw) <= 16.0):
+                            raise ValueError("cache_bias must be a finite number in [0, 16]")
+                    if rk_raw is not None and (isinstance(rk_raw, bool) or not isinstance(rk_raw, int) or rk_raw < 0):
+                        raise ValueError("cache_bias_from_rank must be a non-negative integer")
+                    if not svc.fifo.acquire(timeout=10.0):
+                        raise _srv().ModelBusy("a request is still running; retry controls after it finishes")
                     out = {"status": "ok"}
-                    with svc.fifo:
-                        if req.get("loop_passes") is not None:
-                            out["loop"] = eng.set_loop_passes(int(req["loop_passes"]))
-                        if req.get("cache_bias") is not None:
-                            rk = req.get("cache_bias_from_rank")
-                            out["bias"] = eng.set_cache_bias(float(req["cache_bias"]), None if rk is None else int(rk))
+                    try:
+                        if lp_raw is not None:
+                            out["loop"] = eng.set_loop_passes(lp_raw)
+                        if bias_raw is not None:
+                            out["bias"] = eng.set_cache_bias(float(bias_raw), rk_raw)
+                    finally:
+                        svc.fifo.release()
                     info = getattr(eng, "info", None) or {}
                     out["loop_active_passes"] = int(info.get("loop_active_passes") or 1)
                     out["loop_cap_passes"] = int(info.get("loop_cap_passes") or 1)
@@ -1456,18 +1471,29 @@ def make_handler(svc: Service):
                             return self._json(409, {"missingKeys": missing})
                     if decision is not None:
                         self.cancel._strata_decision = decision
-                    if req.get("loop_passes") is not None or req.get("cache_bias") is not None:
+                    if (req.get("loop_passes") is not None or req.get("cache_bias") is not None) and isinstance(req.get("messages"), list) and req["messages"]:
                         eng = getattr(svc, "engine", None)
                         if eng is not None and eng.alive() and int((getattr(eng, "info", None) or {}).get("hot_controls") or 0):
-                            with svc.fifo:
-                                if req.get("loop_passes") is not None:
-                                    lp = int(req["loop_passes"])
-                                    cap = int((getattr(eng, "info", None) or {}).get("loop_cap_passes") or 1)
-                                    if 1 <= lp <= cap:
-                                        eng.set_loop_passes(lp)
-                                if req.get("cache_bias") is not None:
-                                    rk = req.get("cache_bias_from_rank")
-                                    eng.set_cache_bias(float(req["cache_bias"]), None if rk is None else int(rk))
+                            lp_raw = req.get("loop_passes")
+                            bias_raw = req.get("cache_bias")
+                            rk_raw = req.get("cache_bias_from_rank")
+                            if lp_raw is not None and (isinstance(lp_raw, bool) or not isinstance(lp_raw, int)):
+                                raise ValueError("loop_passes must be an integer")
+                            if bias_raw is not None:
+                                if isinstance(bias_raw, bool) or not isinstance(bias_raw, (int, float)) or not _srv().math.isfinite(float(bias_raw)) or not (0.0 <= float(bias_raw) <= 16.0):
+                                    raise ValueError("cache_bias must be a finite number in [0, 16]")
+                            if rk_raw is not None and (isinstance(rk_raw, bool) or not isinstance(rk_raw, int) or rk_raw < 0):
+                                raise ValueError("cache_bias_from_rank must be a non-negative integer")
+                            if svc.fifo.acquire(timeout=10.0):
+                                try:
+                                    if lp_raw is not None:
+                                        cap = int((getattr(eng, "info", None) or {}).get("loop_cap_passes") or 1)
+                                        if 1 <= lp_raw <= cap:
+                                            eng.set_loop_passes(lp_raw)
+                                    if bias_raw is not None:
+                                        eng.set_cache_bias(float(bias_raw), rk_raw)
+                                finally:
+                                    svc.fifo.release()
                     self._openai(req)
                 elif path == "/v1/messages":
                     self._anthropic(req)
