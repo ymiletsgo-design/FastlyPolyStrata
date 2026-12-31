@@ -10286,6 +10286,78 @@ class StrataEngine:
                     out["freed_mib"] = round(freed_mib, 1)
                 return out
 
+    def _send_hot_cmd(self, cmd: str, want_prefix: str, timeout_s: float = 10.0) -> str:
+        if not self.alive():
+            raise self._engine_died()
+        wlock = getattr(self, "wlock", None)
+        try:
+            with (wlock if wlock is not None else contextlib.nullcontext()):
+                self.proc.stdin.write(cmd + "\n")
+                self.proc.stdin.flush()
+        except OSError:
+            raise self._engine_died() from None
+        deadline = time.monotonic() + timeout_s
+        while True:
+            left = deadline - time.monotonic()
+            if left <= 0:
+                raise self._silent(f"the engine did not answer {want_prefix} within {timeout_s:.1f} s")
+            try:
+                line = self.lines.get(timeout=min(left, 1.0))
+            except queue.Empty:
+                if not self.alive():
+                    raise self._engine_died() from None
+                continue
+            if line is None:
+                raise self._engine_died()
+            text = line.strip()
+            if text.startswith("ERR"):
+                self._raise_if_fatal_gpu(text)
+                raise ValueError(text[4:].strip() or f"the engine refused {cmd}")
+            if text.startswith(want_prefix):
+                return text
+
+    def set_cache_bias(self, bias: float, from_rank: int | None = None) -> dict:
+        if not self.alive():
+            return {"status": "not_loaded"}
+        if not int((self.info or {}).get("hot_controls") or 0):
+            return {"status": "unsupported"}
+        b = max(0.0, min(16.0, float(bias)))
+        cmd = f"SET_BIAS {b:.6g}" if from_rank is None else f"SET_BIAS {b:.6g} {int(from_rank)}"
+        with self._exclusive_control():
+            reply = self._send_hot_cmd(cmd, "OK bias=")
+        info = dict(self.info or {})
+        for tok in reply.split()[1:]:
+            k, sep, v = tok.partition("=")
+            if sep and k == "bias":
+                info["cache_bias"] = float(v)
+            elif sep and k == "rank":
+                info["cache_bias_from_rank"] = int(v)
+        self.info = info
+        return {"status": "ok", "reply": reply, "cache_bias": info.get("cache_bias"), "cache_bias_from_rank": info.get("cache_bias_from_rank")}
+
+    def set_loop_passes(self, loop_passes: int) -> dict:
+        if not self.alive():
+            return {"status": "not_loaded"}
+        if not int((self.info or {}).get("hot_controls") or 0):
+            return {"status": "unsupported"}
+        t = int(loop_passes)
+        with self._exclusive_control():
+            reply = self._send_hot_cmd(f"SET_LOOP {t}", "OK loop=")
+        info = dict(self.info or {})
+        cleared = False
+        for tok in reply.split()[1:]:
+            k, sep, v = tok.partition("=")
+            if sep and k == "loop":
+                info["loop_active_passes"] = int(v)
+            elif sep and k == "cap":
+                info["loop_cap_passes"] = int(v)
+            elif sep and k == "cleared":
+                cleared = int(v) != 0
+        self.info = info
+        if cleared:
+            self._clear_recent_seqs()
+        return {"status": "ok", "reply": reply, "loop_active_passes": info.get("loop_active_passes"), "loop_cap_passes": info.get("loop_cap_passes"), "cleared": cleared}
+
     def _session_file(self, action: str, path: str) -> dict:
         """Disk sessions and named host-RAM pins (`SAVE`, `RESTORE`, `PIN`, `PIN_CUR`, `PIN_LOAD`, `UNPIN`)."""
         send, want = {"save": ("SAVE", "SAVED"), "restore": ("RESTORE", "RESTORED"),

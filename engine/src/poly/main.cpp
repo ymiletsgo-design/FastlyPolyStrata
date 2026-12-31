@@ -4745,6 +4745,9 @@ int serve(Session& ss) {
         std::printf(" gpu_pci=%s", gpu_pci.c_str());
     }
     if (const std::string arch = engine.model_arch(); !arch.empty()) std::printf(" arch=%s", arch.c_str());
+    std::printf(" hot_controls=1 loop_cap_passes=%d loop_active_passes=%d cache_bias=%.6g cache_bias_from_rank=%d",
+                engine.max_loop_passes(), engine.active_loop_passes(), engine.cache_bias(),
+                engine.cache_bias_from_rank());
     if (bco_cold_prefix_split_enabled()) std::printf(" bco_cold_prefix_split=1");
 #if defined(STRATA_GPU_METAL)
     strata::poly::metal_detail::print_metal_info_auto_flags();
@@ -9873,6 +9876,60 @@ int serve(Session& ss) {
             }
             std::printf("PINS %zu %lld %zu\n", items.size(), (long long) ss.kept.pinned_tokens(),
                         ss.kept.pinned_bytes());
+            std::fflush(stdout);
+            continue;
+        }
+        if (line.rfind("SET_BIAS ", 0) == 0) {
+            if (writing()) {
+                std::printf("ERR SET_BIAS: busy\n");
+                std::fflush(stdout);
+                continue;
+            }
+            std::istringstream iss(line.substr(9));
+            float b = 0.f;
+            int rank = -1;
+            if (!(iss >> b) || !std::isfinite(b) || b < 0.f || b > 16.f) {
+                std::printf("ERR SET_BIAS: expected float in [0, 16]\n");
+                std::fflush(stdout);
+                continue;
+            }
+            if (iss >> rank && rank < 0) rank = -1;
+            try {
+                engine.set_cache_bias(b, rank);
+                std::printf("OK bias=%.6g rank=%d\n", engine.cache_bias(), engine.cache_bias_from_rank());
+            } catch (const std::exception& e) {
+                if (is_fatal_gpu_exception(e)) exit_poly_fatal_gpu(e.what());
+                std::printf("ERR SET_BIAS: %s\n", e.what());
+            }
+            std::fflush(stdout);
+            continue;
+        }
+        if (line.rfind("SET_LOOP ", 0) == 0) {
+            if (writing()) {
+                std::printf("ERR SET_LOOP: busy\n");
+                std::fflush(stdout);
+                continue;
+            }
+            std::istringstream iss(line.substr(9));
+            int t = 0;
+            if (!(iss >> t) || t < 1 || t > engine.max_loop_passes()) {
+                std::printf("ERR SET_LOOP: expected T in [1, %d]\n", engine.max_loop_passes());
+                std::fflush(stdout);
+                continue;
+            }
+            try {
+                const bool changed = (t != engine.active_loop_passes());
+                if (changed) ss.kept.drop_all();
+                if (!engine.set_active_loop_passes(t)) {
+                    std::printf("ERR SET_LOOP: unsupported on current model/split\n");
+                } else {
+                    std::printf("OK loop=%d cap=%d cleared=%d\n", engine.active_loop_passes(),
+                                engine.max_loop_passes(), changed ? 1 : 0);
+                }
+            } catch (const std::exception& e) {
+                if (is_fatal_gpu_exception(e)) exit_poly_fatal_gpu(e.what());
+                std::printf("ERR SET_LOOP: %s\n", e.what());
+            }
             std::fflush(stdout);
             continue;
         }

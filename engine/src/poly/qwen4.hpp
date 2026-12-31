@@ -793,8 +793,13 @@ private:
     int qsa_top_blocks(int idx_block) const { return idx_block > 0 ? idx_top_k_ / idx_block : 0; }
     int qsa_dense_limit(int idx_block) const { return idx_block > 0 ? (qsa_top_blocks(idx_block) + 1) * idx_block - 1 : 0; }
 
+    bool loop_allocated() const { return loop_cap_pass_ > 1; }
     bool loop_on() const { return loop_n_pass_ > 1; }
+    bool loop_alloc_needs_s_ref() const { return loop_allocated() && loop_cd_omega_ != 0.f && loop_cd_ref_first_; }
     bool loop_needs_s_ref() const { return loop_on() && loop_cd_omega_ != 0.f && loop_cd_ref_first_; }
+    int max_loop_passes() const override { return loop_cap_pass_; }
+    int active_loop_passes() const override { return loop_n_pass_; }
+    bool set_active_loop_passes(int t) override;
     int pass_of(int il) const {
         return (loop_on() && il >= loop_core_start_ && il < loop_core_end_) ? pass_ : 0;
     }
@@ -1776,6 +1781,7 @@ private:
     LoopDev loop_dev_;
     int loop_core_start_ = 0;
     int loop_core_end_ = 0;
+    int loop_cap_pass_ = 1;
     int loop_n_pass_ = 1;
     int loop_entry_rank_ = 0;
     int loop_mixer_rank_ = 0;

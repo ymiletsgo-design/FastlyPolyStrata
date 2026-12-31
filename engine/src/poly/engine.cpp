@@ -6157,12 +6157,12 @@ std::unique_ptr<Engine> Engine::open(const Options& given) {
         throw std::runtime_error("--loopcd-hidden requires Inkling 2 or Qwen4 with --loop-adapter; this is a '" + name + "' model");
     if (!std::isfinite(o.loopcd_hidden) || o.loopcd_hidden < 0.f || o.loopcd_hidden > 1.f)
         throw std::runtime_error("--loopcd-hidden must be between 0 and 1");
-    if ((!o.loop_adapter.empty() || o.loop_passes > 0 || !o.loopcd_ref.empty()) && !qwen4)
+    if ((!o.loop_adapter.empty() || o.loop_passes > 0 || o.loop_active_passes > 0 || !o.loopcd_ref.empty()) && !qwen4)
         throw std::runtime_error("--loop-adapter, --loop-passes and --loopcd-ref are Qwen4's (qwen4exp); this is a '" + name + "' model");
-    if (o.loop_passes < 0)
-        throw std::runtime_error("--loop-passes must be >= 1");
-    if ((o.loop_passes > 0 || !o.loopcd_ref.empty()) && o.loop_adapter.empty())
-        throw std::runtime_error("--loop-passes and --loopcd-ref require --loop-adapter");
+    if (o.loop_passes < 0 || o.loop_active_passes < 0)
+        throw std::runtime_error("--loop-passes / --loop-active-passes must be >= 1");
+    if ((o.loop_passes > 0 || o.loop_active_passes > 0 || !o.loopcd_ref.empty()) && o.loop_adapter.empty())
+        throw std::runtime_error("--loop-passes, --loop-active-passes and --loopcd-ref require --loop-adapter");
     if (!o.loopcd_ref.empty() && o.loopcd_ref != "first" && o.loopcd_ref != "prev")
         throw std::runtime_error("--loopcd-ref takes 'first' or 'prev'");
 #if defined(STRATA_GPU_METAL)
@@ -15913,7 +15913,7 @@ void Engine::load(const Options& o) {
         throw std::runtime_error("--cache-bias-from-rank (" + std::to_string(opt_.cache_bias_from_rank) +
                                  ") must be < expert_used_count (" + std::to_string(n_used_) + ")");
     route_tmp_.assign((size_t) workers_->threads() * 2 * n_expert_, 0.f);
-    if (opt_.cache_bias > 0.f || opt_.consensus_bias > 0.f) bias_rl_.assign((size_t) n_expert_, 0.f);
+    if (n_expert_ > 0) bias_rl_.assign((size_t) n_expert_, 0.f);
     refresh_stage_uncached(avail_for_stage, headroom_for_stage);
     start_swaps();
     reset();
@@ -17694,6 +17694,27 @@ void Engine::refreeze_experts() {
     if (!freeze_experts_asked_) return;
     freeze_experts_ = true;
     if (next_) next_->refreeze_experts();
+}
+
+void Engine::set_cache_bias(float bias, int from_rank) {
+    const float clamped = std::isfinite(bias) ? std::clamp(bias, 0.f, 16.f) : 0.f;
+    const int new_rank = (from_rank >= 0)
+                             ? std::clamp(from_rank, 0, std::max(0, n_used_ - 1))
+                             : opt_.cache_bias_from_rank;
+    const bool changed = (std::fabs(clamped - opt_.cache_bias) >= 1e-6f) || (new_rank != opt_.cache_bias_from_rank);
+    if (!changed) {
+        if (next_) next_->set_cache_bias(bias, from_rank);
+        return;
+    }
+    sync_st("set_cache_bias");
+    opt_.cache_bias = clamped;
+    opt_.cache_bias_from_rank = new_rank;
+    if (n_expert_ > 0 && bias_rl_.size() < (size_t) n_expert_) bias_rl_.assign((size_t) n_expert_, 0.f);
+    slots_moved();
+    ++rec_call_;
+    drop_recordings();
+    trim_step_graphs(0, true);
+    if (next_) next_->set_cache_bias(bias, from_rank);
 }
 
 // The layers copy their state to pinned memory, which the card writes at its own speed, and the CPU's threads copy

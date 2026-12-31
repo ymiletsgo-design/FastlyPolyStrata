@@ -503,6 +503,7 @@ void usage() {
                  "  --loop-adapter PATH    Qwen4 (opt-in): Looped Qwen4 pure-recurrence sidecar (dir with\n"
                  "                         loop_adapter_mlx.json + loop_adapter_mlx.safetensors, or .safetensors)\n"
                  "  --loop-passes N        Qwen4: override loop pass count T (alias --loop-depth N; 1 = stock T=1 control)\n"
+                 "  --loop-active-passes N Qwen4: initial active T (1..loop-passes) for 0-reload hot-switching via SET_LOOP\n"
                  "  --loopcd-ref MODE      Qwen4: LoopCD-Hidden reference state ('first' = s_0 or 'prev' = s_{T-2})\n"
                  "  --prompt-int8          Inkling 2, Gemma 4, or Qwen4 on an RTX 20 (Turing): prompt products on the\n"
                  "                         int8 tensor cores as on RTX 30 and newer, not as halves and cuBLAS (default\n"
@@ -1169,6 +1170,7 @@ int parse_cli_options(int argc, char** argv, CliConfig& out) {
         }
         else if (a == "--loop-adapter") o.loop_adapter = val();
         else if (a == "--loop-passes" || a == "--loop-depth") o.loop_passes = std::atoi(val());
+        else if (a == "--loop-active-passes") o.loop_active_passes = std::atoi(val());
         else if (a == "--loopcd-ref") o.loopcd_ref = val();
         else if (a == "--prompt-int8") o.prompt_int8 = 1;
         else if (a == "--no-prompt-int8") o.prompt_int8 = 0;

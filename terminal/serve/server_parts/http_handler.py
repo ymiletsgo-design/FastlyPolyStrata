@@ -1150,6 +1150,16 @@ def make_handler(svc: Service):
             elif path == "/v1/loads":
                 if self._authorized():
                     self._json(200, svc.v1_loads())
+            elif path == "/v1/fastly/controls":
+                if self._authorized():
+                    info = getattr(getattr(svc, "engine", None), "info", None) or {}
+                    self._json(200, {
+                        "hot_controls": bool(int(info.get("hot_controls") or 0)),
+                        "loop_active_passes": int(info.get("loop_active_passes") or 1),
+                        "loop_cap_passes": int(info.get("loop_cap_passes") or 1),
+                        "cache_bias": float(info.get("cache_bias") or 0.0),
+                        "cache_bias_from_rank": int(info.get("cache_bias_from_rank") or 0),
+                    })
             elif path in ("/api/models", "/api/models/current"):
                 if self._authorized():
                     models = svc.models()
@@ -1324,6 +1334,26 @@ def make_handler(svc: Service):
                     except _srv().EngineDied as e:
                         self._json(503, {"error": {"type": "server_error", "message": str(e)}})
                     return
+                if path == "/v1/fastly/controls":
+                    if not self._own_page("hot inference controls can be changed"):
+                        return
+                    eng = getattr(svc, "engine", None)
+                    if eng is None or not eng.alive():
+                        return self._json(503, {"error": {"type": "server_error", "message": "engine not loaded"}})
+                    out = {"status": "ok"}
+                    with svc.fifo:
+                        if req.get("loop_passes") is not None:
+                            out["loop"] = eng.set_loop_passes(int(req["loop_passes"]))
+                        if req.get("cache_bias") is not None:
+                            rk = req.get("cache_bias_from_rank")
+                            out["bias"] = eng.set_cache_bias(float(req["cache_bias"]), None if rk is None else int(rk))
+                    info = getattr(eng, "info", None) or {}
+                    out["loop_active_passes"] = int(info.get("loop_active_passes") or 1)
+                    out["loop_cap_passes"] = int(info.get("loop_cap_passes") or 1)
+                    out["cache_bias"] = float(info.get("cache_bias") or 0.0)
+                    out["cache_bias_from_rank"] = int(info.get("cache_bias_from_rank") or 0)
+                    self._json(200, out)
+                    return
                 if path == "/v1/cache/flush":
                     if not self._own_page("cached conversations can be flushed"):
                         return
@@ -1426,6 +1456,18 @@ def make_handler(svc: Service):
                             return self._json(409, {"missingKeys": missing})
                     if decision is not None:
                         self.cancel._strata_decision = decision
+                    if req.get("loop_passes") is not None or req.get("cache_bias") is not None:
+                        eng = getattr(svc, "engine", None)
+                        if eng is not None and eng.alive() and int((getattr(eng, "info", None) or {}).get("hot_controls") or 0):
+                            with svc.fifo:
+                                if req.get("loop_passes") is not None:
+                                    lp = int(req["loop_passes"])
+                                    cap = int((getattr(eng, "info", None) or {}).get("loop_cap_passes") or 1)
+                                    if 1 <= lp <= cap:
+                                        eng.set_loop_passes(lp)
+                                if req.get("cache_bias") is not None:
+                                    rk = req.get("cache_bias_from_rank")
+                                    eng.set_cache_bias(float(req["cache_bias"]), None if rk is None else int(rk))
                     self._openai(req)
                 elif path == "/v1/messages":
                     self._anthropic(req)

@@ -372,6 +372,7 @@ struct Options {
     bool loopcd_set = false;      ///< true when --loopcd-hidden was explicitly supplied (lets 0 override adapter default)
     std::string loop_adapter;     ///< Qwen4: opt-in Looped Qwen4 sidecar path (dir or .safetensors; empty = off)
     int loop_passes = 0;          ///< Qwen4: override loop pass count T (--loop-passes / --loop-depth; 0 = adapter default)
+    int loop_active_passes = 0;   ///< Qwen4: initial runtime active T (1..loop_passes) for instant hot-switching (0 = same as loop_passes)
     std::string loopcd_ref;       ///< Qwen4: LoopCD-Hidden reference ("first" or "prev"; empty = adapter default)
     int prompt_int8 = -1;         ///< Inkling 2 / Gemma 4 / Qwen4: prompt products on int8 tensor cores, as on Ampere,
                                   ///< on Turing and AMD's RDNA3 / RDNA4 (gemm_iq_i8_turing()); -1: the default (Turing
@@ -659,6 +660,14 @@ public:
     }
     int n_embd() const { return n_embd_; }
     int max_context() const { return opt_.max_context; }
+    /// Qwen4 hot-switchable Looped-Qwen4 depth (`1..max_loop_passes()`) without restarting the process.
+    virtual int max_loop_passes() const { return 1; }
+    virtual int active_loop_passes() const { return 1; }
+    virtual bool set_active_loop_passes(int /*t*/) { return false; }
+    /// Live router cache bias control (re-uploads ~40 KiB table + drops graphs; no process restart).
+    float cache_bias() const { return opt_.cache_bias; }
+    int cache_bias_from_rank() const { return opt_.cache_bias_from_rank; }
+    void set_cache_bias(float bias, int from_rank = -1);
     /// --basinkv-pool-mib / --basinkv-paged: the BasinKV cold blocks come from one pool shared by all sequences.
     bool basinkv_paged() const { return opt_.basinkv && opt_.basinkv_pool_mib != 0; }
     int threads() const { return workers_ ? workers_->threads() : 0; }

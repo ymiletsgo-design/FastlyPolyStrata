@@ -23,7 +23,11 @@ param(
     [int]$ExpertSwaps = 32,
     [int]$DeferRank = -1,
     [string]$DenseRequant = "",
-    [ValidateSet(0, 2, 3)][int]$LoopPasses = 0,
+    [ValidateSet(0, 1, 2, 3)][int]$LoopPasses = 0,
+    [ValidateSet(0, 2, 3)][int]$HotLoopCap = 0,
+    [switch]$Long512k,
+    [switch]$FastStart,
+    [ValidateSet("default", "none", "low", "medium", "high", "xhigh")][string]$ReasoningEffort = "default",
     [double]$LoopCdHidden = 0.0,
     [double]$CacheBias = -1.0,
     [double]$PrefillCacheBias = 0.0,
@@ -38,33 +42,57 @@ param(
 
 $ErrorActionPreference = "Stop"
 
+$UserSetLoop = $PSBoundParameters.ContainsKey("LoopPasses")
+$UserSetBias = $PSBoundParameters.ContainsKey("CacheBias")
+$UserSetDense = $PSBoundParameters.ContainsKey("DenseRequant")
+$UserSetDefer = $PSBoundParameters.ContainsKey("DeferRank")
+$UserSetEffort = $PSBoundParameters.ContainsKey("ReasoningEffort")
+
 switch ($Profile) {
     "fast" {
-        if ($CacheBias -lt 0.0) { $CacheBias = 0.80 }
-        $LoopPasses = 0
-        $DenseRequant = ""
+        if (-not $UserSetBias -and $CacheBias -lt 0.0) { $CacheBias = 0.80 }
+        if (-not $UserSetDefer -and $DeferRank -lt 0) { $DeferRank = 2 }
+        if (-not $UserSetLoop) { $LoopPasses = 1 }
+        if (-not $UserSetDense) { $DenseRequant = "" }
+        if (-not $UserSetEffort) { $ReasoningEffort = "low" }
     }
     "smart" {
-        if ($CacheBias -lt 0.0) { $CacheBias = 0.35 }
-        $LoopPasses = 2
-        if (-not $DenseRequant) { $DenseRequant = "q4_k" }
+        if (-not $UserSetBias -and $CacheBias -lt 0.0) { $CacheBias = 0.35 }
+        if (-not $UserSetLoop) { $LoopPasses = 2 }
+        if (-not $UserSetDense) { $DenseRequant = "q4_k" }
+        if (-not $UserSetEffort) { $ReasoningEffort = "medium" }
     }
     "pure" {
-        if ($CacheBias -lt 0.0) { $CacheBias = 0.0 }
-        $LoopPasses = 0
-        $DenseRequant = ""
+        if (-not $UserSetBias -and $CacheBias -lt 0.0) { $CacheBias = 0.0 }
+        if (-not $UserSetLoop) { $LoopPasses = 1 }
+        if (-not $UserSetDense) { $DenseRequant = "" }
+        if (-not $UserSetEffort) { $ReasoningEffort = "low" }
     }
     "deep" {
-        if ($CacheBias -lt 0.0) { $CacheBias = 0.0 }
-        $LoopPasses = 2
-        $DenseRequant = ""
+        if (-not $UserSetBias -and $CacheBias -lt 0.0) { $CacheBias = 0.0 }
+        if (-not $UserSetLoop) { $LoopPasses = 2 }
+        if (-not $UserSetDense) { $DenseRequant = "" }
+        if (-not $UserSetEffort) { $ReasoningEffort = "high" }
     }
     "custom" {
         if ($CacheBias -lt 0.0) { $CacheBias = 0.0 }
+        if (-not $UserSetLoop) { $LoopPasses = 1 }
     }
 }
+if ($LoopPasses -eq 0) { $LoopPasses = 1 }
+if ($Long512k) {
+    if (-not $PSBoundParameters.ContainsKey("Ctx")) { $Ctx = 524288 }
+    if (-not $PSBoundParameters.ContainsKey("DeferRank")) { $DeferRank = 2 }
+    if (-not $PSBoundParameters.ContainsKey("Kv")) { $Kv = "nvfp4" }
+}
 
-$Root = if ($env:FASTLY_ROOT) { $env:FASTLY_ROOT } else { Split-Path -Parent $PSScriptRoot }
+$Root = if ($env:FASTLY_ROOT) {
+    $env:FASTLY_ROOT
+} elseif (Test-Path (Join-Path (Split-Path -Parent $PSScriptRoot) "bin\strata-poly.exe")) {
+    Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSScriptRoot))
+} else {
+    Split-Path -Parent $PSScriptRoot
+}
 $V6Root = Join-Path $Root "scratch\fastly_polystrata_v5"
 $BinDir = Join-Path $V6Root "bin"
 $Exe = Join-Path $BinDir "strata-poly.exe"
@@ -97,12 +125,13 @@ $PinDir = Join-Path $CacheRoot "pins"
 $SharedDir = Join-Path $CacheRoot "shared"
 New-Item -ItemType Directory -Force -Path $ConvDiskDir, $PinDir, $SharedDir | Out-Null
 
+$VramReserve = if ($Long512k) { 640 } else { 512 }
 $ArgsList = @(
     "--model", $Model,
     "--max-context", "$Ctx",
     "--threads", "6",
     "--prompt-batch", "2048",
-    "--vram-reserve-mib", "512",
+    "--vram-reserve-mib", "$VramReserve",
     "--vram-pool",
     "--ple-direct",
     "--kv", $Kv,
@@ -115,6 +144,11 @@ $ArgsList = @(
     "--conversation-cache-disk-queue-mib", "512",
     "--conversation-cache-disk-min-tokens", "256"
 )
+if ($Long512k) {
+    $ArgsList += @("--kv-block-cache", "16384", "--ram-experts-mib", "10240")
+} elseif ($FastStart) {
+    $ArgsList += @("--ram-experts-mib", "10240")
+}
 
 if ($Kv -eq "nvfp4") { $ArgsList += "--hc-fp8" }
 if (Test-Path $Prof) { $ArgsList += @("--expert-profile", $Prof) }
@@ -136,11 +170,12 @@ if (-not $NoDraft -and (Test-Path (Join-Path $Dflash2Dir "model.safetensors"))) 
     }
 }
 
-if ($LoopPasses -ge 2) {
+$EffectiveLoopCap = if ($HotLoopCap -ge 2) { [Math]::Max($HotLoopCap, $LoopPasses) } elseif ($LoopPasses -ge 2) { $LoopPasses } else { 0 }
+if ($EffectiveLoopCap -ge 2) {
     if (-not (Test-Path (Join-Path $LoopDir "loop_adapter_mlx.safetensors"))) {
         throw "Looped-Qwen4 v4 adapter not found: $LoopDir"
     }
-    $ArgsList += @("--loop-adapter", $LoopDir, "--loop-passes", "$LoopPasses")
+    $ArgsList += @("--loop-adapter", $LoopDir, "--loop-passes", "$EffectiveLoopCap", "--loop-active-passes", "$LoopPasses")
     if ($LoopCdHidden -gt 0.0) { $ArgsList += @("--loopcd-hidden", "$LoopCdHidden") }
 }
 
@@ -157,6 +192,25 @@ $EnvMap = [ordered]@{
     "STRATA_VISION_PREENCODE" = "1"
     "STRATA_VISION_CONCURRENT_ENCODE" = "1"
     "STRATA_SLO_LOG" = "1"
+}
+if ($Long512k) {
+    # Verified 520,727-token bundle (blk16k_r10g_cp: pf 1,623.4, ru 68.5, rs 58.0, Q=5/5, 4.33 GiB RAM free).
+    # Wave 2 short-ctx flags are kept off on 512K because w2_b08_r10g dropped RU 68.5 -> 51.6 tok/s.
+    $EnvMap["STRATA_COLD_POOL"] = "1"
+    $EnvMap["STRATA_POLY_IDX_POOL_FP16"] = "1"
+    $EnvMap["STRATA_POLY_IDX_POOL_FP16_TC"] = "1"
+    $EnvMap["STRATA_POLY_CUDA_KV_COW"] = "0"
+    $EnvMap["STRATA_POLY_CUDA_QSA_TOPK_SPLIT"] = "1"
+} else {
+    # Verified Wave 2 short/interactive bundle (23/24, 110.19 avg / 172.8 max, 0 freezes).
+    $EnvMap["STRATA_DRAFT_CACHE_BOOST"] = "2.0"
+    $EnvMap["STRATA_POLY_WIDE_MMA_FAST_N2"] = "1"
+    $EnvMap["STRATA_POLY_CUDA_DRAFT_CHAIN_GRAPH"] = "1"
+    $EnvMap["STRATA_POLY_CUDA_FUSE_SH_GATE_WIDE"] = "1"
+    if ($FastStart) {
+        # Skips 17.5s 14.4 GiB pinned bounce mirror -> 6.4s warm / 13.2s cold startup + 4+ GiB RAM saved.
+        $EnvMap["STRATA_COLD_POOL"] = "1"
+    }
 }
 
 $Cfg = [ordered]@{
@@ -193,6 +247,9 @@ if (-not $NoVision -and (Test-Path $VisionExe) -and (Test-Path $Mmproj)) {
     }
 }
 
+if ($ReasoningEffort -ne "default") {
+    $Cfg["reasoning_effort"] = $ReasoningEffort
+}
 $CfgPath = Join-Path $Root "scratch\fastly_v6_active_config.json"
 $Cfg | ConvertTo-Json -Depth 6 | Set-Content -Path $CfgPath -Encoding UTF8
 
@@ -201,10 +258,12 @@ if ($PrintConfigOnly) {
     exit 0
 }
 
-$LoopLabel = if ($LoopPasses -ge 2) { "Looped-Qwen4 T=$LoopPasses" } else { "T=1" }
+$LoopLabel = if ($HotLoopCap -ge 2) { "HotLoop T=$LoopPasses/$HotLoopCap (0-reload)" } elseif ($LoopPasses -ge 2) { "Looped-Qwen4 T=$LoopPasses" } else { "T=1 (loop off)" }
+$EffortLabel = if ($ReasoningEffort -eq "default") { "client" } else { $ReasoningEffort }
+$LongLabel = if ($Long512k) { " | 512K Turbo (blkcache=16K, coldpool=10G, fp16-tc)" } else { "" }
 $VisLabel = if ($Cfg.Contains("vision")) { "Elastic GPU (idle ${VisionIdleSec}s, max ${VisionMaxTokens} tok, SHM+Preencode)" } else { "Off" }
-Write-Host "[FastlyLocalAI v6 | $Profile] Starting Agent-Venus-35BA3B-Heretic-max on http://$BindHost`:$Port/v1" -ForegroundColor Cyan
-Write-Host "  Tier=sm89-8g-wddm-32g | Bias=$CacheBias (top-2 pure) | Defer=$DeferRank | Dense=$DenseRequant | $LoopLabel | KV=$Kv | DFlash2=$(-not $NoDraft) ($Vocab) | Governor=$Governor" -ForegroundColor Green
+Write-Host "[FastlyLocalAI v6 | $Profile] Starting Agent-Venus-35BA3B-Heretic-max on http://$BindHost`:$Port/v1$LongLabel" -ForegroundColor Cyan
+Write-Host "  Axes: Reasoning=$EffortLabel | Loop=$LoopLabel | Bias=$CacheBias (top-2 pure) | Defer=$DeferRank | Dense=$DenseRequant | KV=$Kv | DFlash2=$(-not $NoDraft) ($Vocab) | Governor=$Governor" -ForegroundColor Green
 Write-Host "  Vision=$VisLabel | SSD KV [$CacheName]: $CacheRoot (cap ${SsdCacheGb} GiB NVMe)" -ForegroundColor Green
 
 $env:PYTHONPATH = $TermDir

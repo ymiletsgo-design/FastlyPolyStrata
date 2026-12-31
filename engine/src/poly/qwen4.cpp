@@ -396,14 +396,14 @@ bool q4_hip_claim_async_shexp(const void* engine_key, int n, const float** out_s
 
 void Qwen4::begin_pass() {
     blocks_.assign(layers_.size(), Block{});
-    const int n_extra = loop_on() ? (loop_n_pass_ - 1) * (loop_core_end_ - loop_core_start_) : 0;
+    const int n_extra = loop_allocated() ? (loop_cap_pass_ - 1) * (loop_core_end_ - loop_core_start_) : 0;
     slots_.assign(layers_.size() + (size_t) n_extra, CacheSlot{});
     for (int il = 0; il < (int) layers_.size(); ++il) {
         slots_[(size_t) il].il = il;
         slots_[(size_t) il].pass = 0;
     }
-    if (loop_on()) {
-        for (int p = 1; p < loop_n_pass_; ++p) {
+    if (loop_allocated()) {
+        for (int p = 1; p < loop_cap_pass_; ++p) {
             for (int il = loop_core_start_; il < loop_core_end_; ++il) {
                 CacheSlot& S = slots_[(size_t) slot_of(il, p)];
                 S.il = il;
@@ -1708,6 +1708,7 @@ void Qwen4::load_geometry() {
     loop_host_.reset();
     loop_dev_ = {};
     loop_core_start_ = loop_core_end_ = 0;
+    loop_cap_pass_ = 1;
     loop_n_pass_ = 1;
     loop_entry_rank_ = loop_mixer_rank_ = 0;
     loop_mixer_core_exit_ = true;
@@ -1731,7 +1732,10 @@ void Qwen4::load_geometry() {
         }
         loop_core_start_ = lc.core_start;
         loop_core_end_ = lc.core_end;
-        loop_n_pass_ = lc.num_passes;
+        loop_cap_pass_ = lc.num_passes;
+        loop_n_pass_ = (opt_.loop_active_passes > 0)
+                           ? std::clamp(opt_.loop_active_passes, 1, loop_cap_pass_)
+                           : loop_cap_pass_;
         loop_entry_rank_ = lc.entry_rank;
         loop_mixer_rank_ = lc.mixer_rank;
         loop_mixer_core_exit_ = lc.mixer_core_exit;
@@ -1740,10 +1744,10 @@ void Qwen4::load_geometry() {
         loop_cd_omega_ = opt_.loopcd_set ? opt_.loopcd_hidden : lc.loop_cd_omega;
         loop_cd_ref_first_ = opt_.loopcd_ref.empty() ? lc.loop_cd_ref_first : (opt_.loopcd_ref == "first");
         loop_cd_per_stream_ = lc.loop_cd_per_stream;
-        if (loop_cd_omega_ != 0.f && loop_n_pass_ < 2) {
+        if (loop_cd_omega_ != 0.f && loop_cap_pass_ < 2) {
             throw std::runtime_error("--loopcd-hidden requires at least 2 loop passes");
         }
-        if (loop_on()) {
+        if (loop_allocated()) {
             const bool owns_core = (lo_ <= loop_core_start_ && hi_ >= loop_core_end_);
             const bool disjoint_core = (hi_ <= loop_core_start_ || lo_ >= loop_core_end_);
             need(owns_core || disjoint_core, "layer-split cannot split inside looped core");
@@ -1758,9 +1762,9 @@ void Qwen4::load_geometry() {
         }
         if (!split_ || (lo_ <= loop_core_start_ && hi_ >= loop_core_end_)) {
             std::fprintf(stderr,
-                         "strata-poly: Looped Qwen4 adapter loaded: core=L%d..L%d, T=%d, mixers=%zu (%s), "
+                         "strata-poly: Looped Qwen4 adapter loaded: core=L%d..L%d, T_active=%d/%d, mixers=%zu (%s), "
                          "s_hat=%s, delta_rms_match=%s, loopcd_omega=%.3f (%s, %s)\n",
-                         loop_core_start_, loop_core_end_ - 1, loop_n_pass_, lc.mixer_layers.size(),
+                         loop_core_start_, loop_core_end_ - 1, loop_n_pass_, loop_cap_pass_, lc.mixer_layers.size(),
                          loop_mixer_core_exit_ ? "core_exit" : "layer_tap",
                          loop_s_hat_mul_ref_rms_ ? "mul_ref_rms" : "rms_match",
                          loop_delta_rms_match_ ? "true" : "false", loop_cd_omega_,
@@ -1987,7 +1991,7 @@ void Qwen4::load_layer(int il) {
         B.o_norm = f32("ssm_norm.weight", s_dim_);
         B.wo = dmat("ssm_out.weight", d_inner_, n_embd_);
         ++n_gdn_;
-        n_gdn_slots_ += (loop_on() && il >= loop_core_start_ && il < loop_core_end_) ? loop_n_pass_ : 1;
+        n_gdn_slots_ += (loop_allocated() && il >= loop_core_start_ && il < loop_core_end_) ? loop_cap_pass_ : 1;
     } else {
         B.wq = dmat("attn_q.weight", n_embd_, (int64_t) 2 * n_head_ * head_dim_);
         B.wk = dmat("attn_k.weight", n_embd_, (int64_t) n_kv_ * head_dim_);
@@ -1995,7 +1999,7 @@ void Qwen4::load_layer(int il) {
         B.q_norm = f32("attn_q_norm.weight", head_dim_);
         B.k_norm = f32("attn_k_norm.weight", head_dim_);
         B.wo = dmat("attn_output.weight", (int64_t) n_head_ * head_dim_, n_embd_);
-        const int passes = (loop_on() && il >= loop_core_start_ && il < loop_core_end_) ? loop_n_pass_ : 1;
+        const int passes = (loop_allocated() && il >= loop_core_start_ && il < loop_core_end_) ? loop_cap_pass_ : 1;
         // Under --basinkv-qsa, keep the trained QSA indexer resident on trunk attention layers (il < n_layer_) only;
         // exclude the MTP draft block (blk.40) so it does not spend indexer weight/pool VRAM.
         if (B.idx_block > 0 && (!basinkv_on() || (basinkv_qsa_on() && il < n_layer_))) {
@@ -3532,12 +3536,12 @@ size_t Qwen4::host_extra_bytes() const {
 
 int Qwen4::widest() const {
     int w = std::max({hc_dim_, d_inner_, n_head_ * head_dim_, 2 * n_embd_});
-    if (loop_on()) w = std::max(w, 2 * hc_dim_);
+    if (loop_allocated()) w = std::max(w, 2 * hc_dim_);
     return w;
 }
 
 void Qwen4::upload_loop_adapter() {
-    if (!loop_host_ || !loop_on()) return;
+    if (!loop_host_ || !loop_allocated()) return;
     const Qwen4LoopHostWeights& H = *loop_host_;
     auto up_f32 = [&](const std::vector<float>& v, int n_in, int n_out) -> Dev {
         void* p = dmalloc(v.size() * sizeof(float), "loop adapter f32");
@@ -4606,10 +4610,10 @@ void Qwen4::assign_scratch() {
     loop_taps_home_.clear();
     loop_next_taps_.clear();
     loop_next_taps_home_.clear();
-    if (loop_on()) {
+    if (loop_allocated()) {
         loop_anchor_ = loop_anchor_home_ = fbuf(n * (size_t) hc_dim_);
         loop_s_prev_ = loop_s_prev_home_ = fbuf(n * (size_t) hc_dim_);
-        if (loop_needs_s_ref()) loop_s_ref_ = loop_s_ref_home_ = fbuf(n * (size_t) hc_dim_);
+        if (loop_alloc_needs_s_ref()) loop_s_ref_ = loop_s_ref_home_ = fbuf(n * (size_t) hc_dim_);
         if (!loop_mixer_core_exit_) {
             const size_t nm = loop_dev_.mixers.size();
             loop_taps_.resize(nm, nullptr);
@@ -4658,7 +4662,7 @@ void Qwen4::assign_scratch() {
                                     : 0;
     const size_t loop_rank_max = (size_t) std::max({1, loop_entry_rank_, loop_mixer_rank_});
     const size_t loop_tmp_need =
-        loop_on()
+        loop_allocated()
             ? (n * (size_t) (2 * hc_dim_) + n * (size_t) hc_dim_ + n * loop_rank_max + n * (size_t) (2 * hc_))
             : 0;
     float* arena = fbuf(std::max({layout.total, ple_tmp_need, loop_tmp_need}));
@@ -4738,7 +4742,7 @@ void Qwen4::assign_scratch() {
         ple_gated_ = at(n * (size_t) hc_dim_ + n * (size_t) n_embd_);
         ple_conv_in_ = at(2 * n * (size_t) hc_dim_ + n * (size_t) n_embd_);
     }
-    if (loop_on()) {
+    if (loop_allocated()) {
         loop_cat_ = at(0);
         loop_delta_ = at(n * (size_t) (2 * hc_dim_));
         loop_lo_ = at(n * (size_t) (3 * hc_dim_));
@@ -5223,24 +5227,24 @@ void Qwen4::shift_rows(ptrdiff_t by) {
 }
 
 int Qwen4::loop_carry_blocks() const {
-    if (!loop_on()) return 0;
+    if (!loop_allocated()) return 0;
     int k = 2;  // anchor + s_prev
-    if (loop_needs_s_ref()) ++k;
+    if (loop_alloc_needs_s_ref()) ++k;
     if (!loop_mixer_core_exit_) k += 2 * (int) loop_dev_.mixers.size();
     return k;
 }
 
 int Qwen4::carry_rows() const {
-    return (!split_ && loop_on()) ? loop_carry_blocks() * hc_ : 0;
+    return (!split_ && loop_allocated()) ? loop_carry_blocks() * hc_ : 0;
 }
 
 void Qwen4::carry_at(float* at) {
-    if (!loop_on()) return;
+    if (!loop_allocated()) return;
     const size_t blk_floats = (size_t) rows_ * (size_t) hc_dim_;
     size_t idx = 0;
     loop_anchor_ = at ? at + (idx++) * blk_floats : loop_anchor_home_;
     loop_s_prev_ = at ? at + (idx++) * blk_floats : loop_s_prev_home_;
-    if (loop_needs_s_ref()) loop_s_ref_ = at ? at + (idx++) * blk_floats : loop_s_ref_home_;
+    if (loop_alloc_needs_s_ref()) loop_s_ref_ = at ? at + (idx++) * blk_floats : loop_s_ref_home_;
     if (!loop_mixer_core_exit_) {
         for (size_t mi = 0; mi < loop_taps_.size(); ++mi)
             loop_taps_[mi] = at ? at + (idx++) * blk_floats : loop_taps_home_[mi];
@@ -5250,14 +5254,14 @@ void Qwen4::carry_at(float* at) {
 }
 
 float* Qwen4::carried(int i) {
-    if (!loop_on() || split_) return nullptr;
+    if (!loop_allocated() || split_) return nullptr;
     const int blk = i / hc_;
     const int sub = i % hc_;
     float* base = nullptr;
     int k = 0;
     if (blk == k++) base = loop_anchor_;
     else if (blk == k++) base = loop_s_prev_;
-    else if (loop_needs_s_ref() && blk == k++) base = loop_s_ref_;
+    else if (loop_alloc_needs_s_ref() && blk == k++) base = loop_s_ref_;
     else if (!loop_mixer_core_exit_) {
         const int nm = (int) loop_taps_.size();
         if (blk >= k && blk < k + nm) base = loop_taps_[(size_t) (blk - k)];
@@ -15875,6 +15879,21 @@ int Qwen4::next_layer(int il) {
         pass_ = 0;
     }
     return il + 1;
+}
+
+bool Qwen4::set_active_loop_passes(int t) {
+    if (!loop_allocated() || split_ || next_ || t < 1 || t > loop_cap_pass_) return false;
+    if (t == loop_n_pass_) return true;
+    sync_st("set_active_loop_passes");
+    loop_n_pass_ = t;
+    pass_ = 0;
+    ++rec_call_;
+    drop_recordings();
+    trim_step_graphs(0, true);
+    reset();
+    std::fprintf(stderr, "strata-poly: hot-switched Looped-Qwen4 active T=%d (cap=%d, 0-reload)\n",
+                 loop_n_pass_, loop_cap_pass_);
+    return true;
 }
 
 bool Qwen4::can_defer_step(int il) const {
